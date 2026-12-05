@@ -35,7 +35,7 @@ int prompts_live_variant(int style, int nintendo_layout) {
 
 int prompts_live_variant_for(int setting, int active, int nintendo_layout) {
     if (setting == 4) return prompts_live_variant(active, nintendo_layout);
-    return setting == 0 ? -1 : prompts_live_variant(setting, nintendo_layout);
+    return prompts_live_variant(setting, nintendo_layout);
 }
 
 static const char *const variant_names[PL_VARIANTS] = {"nintendo", "xbox", "xbox-label", "playstation",

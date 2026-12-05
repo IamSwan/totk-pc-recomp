@@ -123,8 +123,8 @@ int input_pad_kind_now(char *name, size_t cap);
 // The prompt style (PROMPTS_NINTENDO, XBOX, PLAYSTATION or PC, input_map.h) the input method used last calls for, and
 // how many times it changed: a pad's button, trigger, stick or touchpad finger, or the keyboard's or the mouse's (the
 // rule and its dwell: prompts_switch.h). The style before any use is input_prompts_initial's, Nintendo's without one.
-// The live prompts (prompts_live.c) and the settings menu's note follow it. It does not change while the settings menu or
-// a text entry is open. Any thread.
+// The live prompts (prompts_live.c) and the settings menu's note follow it. It follows the input used in the settings
+// menu too, and does not change while a text entry is open. Any thread.
 int input_prompts_active(void);
 // Sets the style shown before any use (prompts = auto's pick at start); PROMPTS_AUTO is ignored.
 void input_prompts_initial(int style);

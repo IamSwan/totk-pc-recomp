@@ -152,7 +152,8 @@ static inline int prompts_switch_selftest(void) {
     keys[KEY_MOUSE_R] = 1;
     PSW_CHECK(prompts_switch_keys(&s, keys, p + 48 * PSW_MS) == 1 && s.style == PROMPTS_PC, "a mouse button does not count");
 
-    // nothing counts while blocked, and what is held then is no press when it opens up again
+    // nothing counts while blocked (a text entry open; the host menu does not block, input.c), and what is held then is
+    // no press when it opens up again
     prompts_switch_init(&s, PROMPTS_XBOX);
     PromptsPad bp = {0};
     prompts_switch_pad(&s, PROMPTS_PLAYSTATION, &bp, p);

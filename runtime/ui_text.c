@@ -330,20 +330,20 @@ static const char *const text_en[UI_TEXT_COUNT] = {
     [UI_MENU_PAD_LAYOUT_XBOX] = "Xbox (A bottom)",
     [UI_MENU_PAD_LAYOUT_IN_USE] = "in use: %s",
     [UI_MENU_PROMPTS] = "Button prompts",
-    [UI_MENU_PROMPTS_DESC] = "Which controller's buttons the game's prompts show. Nintendo: the game's own. Xbox: "
-                             "LB, RB, LT, RT, Menu, View and a d-pad cross, and A, B, X and Y as labelled on the "
-                             "button the layout above presses (with Nintendo (A right) the right button is labelled "
-                             "B, so the prompts for A show B). PlayStation: the shapes on a PlayStation pad (○ × △ "
-                             "□, L1, R1, L2, R2, Options and Share), on the button the layout above presses. PC: the "
-                             "keys and mouse buttons of the keyboard's default layout (E, Shift, Space, left "
-                             "click...) and the mouse for the camera. Automatic follows the input you use: "
-                             "PlayStation, Xbox or Nintendo prompts for the controller you pressed last, PC prompts "
-                             "for the keyboard and mouse, changing as you play (game 1.4.3). There a change between "
-                             "Automatic, Xbox, PlayStation and PC shows at once; a change to or from Nintendo takes "
-                             "a restart, as every change does on the other game versions, because the game reads its "
-                             "prompts at start. Where live switching is off, Automatic picks once, for the "
-                             "controller connected when the game starts, and PC prompts without one. They are part "
-                             "of the game's files, so a button you remap in Controls keeps its old prompt on screen.",
+    [UI_MENU_PROMPTS_DESC] = "Which controller's buttons the game's prompts show. Nintendo: the game's own. Xbox: LB, "
+                             "RB, LT, RT, Menu, View and a d-pad cross, and A, B, X and Y as labelled on the button "
+                             "the layout above presses (with Nintendo (A right) the right button is labelled B, so "
+                             "the prompts for A show B). PlayStation: the shapes on a PlayStation pad (○ × △ □, L1, "
+                             "R1, L2, R2, Options and Share), on the button the layout above presses. PC: the keys "
+                             "and mouse buttons of the keyboard's default layout (E, Shift, Space, left click...) and "
+                             "the mouse for the camera. Automatic follows the input you use: PlayStation, Xbox or "
+                             "Nintendo prompts for the controller you pressed last, PC prompts for the keyboard and "
+                             "mouse, changing as you play (game 1.4.3). There a change between Automatic, Nintendo, "
+                             "Xbox, PlayStation and PC shows at once; on the other game versions every change takes a "
+                             "restart, because the game reads its prompts at start. Where live switching is off, "
+                             "Automatic picks once, for the controller connected when the game starts, and PC prompts "
+                             "without one. They are part of the game's files, so a button you remap in Controls keeps "
+                             "its old prompt on screen.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo", [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation", [UI_MENU_PROMPTS_PC] = "PC",
     [UI_MENU_PROMPTS_MISSING] = "prompt files missing: run the setup again",
@@ -1038,12 +1038,11 @@ static const char *const text_ru[UI_TEXT_COUNT] = {
                              "для камеры. Автоматически: подсказки следуют за тем, чем вы пользуетесь: PlayStation, "
                              "Xbox или Nintendo для контроллера, который вы нажали последним, PC для клавиатуры и "
                              "мыши, и меняются по ходу игры (игра 1.4.3). В ней переключение между Автоматически, "
-                             "Xbox, PlayStation и PC видно сразу; переход на Nintendo и с него требует перезапуска, "
-                             "как и любое изменение в других версиях игры, потому что игра читает подсказки при "
-                             "запуске. Где смена на лету выключена, Автоматически выбирает один раз, по контроллеру, "
-                             "подключённому при запуске игры, а без него — подсказки PC. Подсказки записаны в файлах "
-                             "игры, поэтому у кнопки, переназначенной на вкладке управления, на экране остаётся "
-                             "прежняя подсказка.",
+                             "Nintendo, Xbox, PlayStation и PC видно сразу; в других версиях игры любое изменение "
+                             "требует перезапуска, потому что игра читает подсказки при запуске. Где смена на лету "
+                             "выключена, Автоматически выбирает один раз, по контроллеру, подключённому при запуске "
+                             "игры, а без него — подсказки PC. Подсказки записаны в файлах игры, поэтому у кнопки, "
+                             "переназначенной на вкладке управления, на экране остаётся прежняя подсказка.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo", [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation", [UI_MENU_PROMPTS_PC] = "PC",
     [UI_MENU_PROMPTS_MISSING] = "нет файлов подсказок: запустите установку снова",
@@ -1914,15 +1913,15 @@ static const char *const text_pt_br[UI_TEXT_COUNT] = {
                              "letra B, então os ícones de A mostram B). PlayStation: os símbolos de um controle "
                              "PlayStation (○ × △ □, L1, R1, L2, R2, Options e Share), no botão que o layout acima "
                              "aperta. PC: as teclas e os botões do mouse do layout padrão do teclado (E, Shift, "
-                             "Espaço, clique esquerdo...) e o mouse para a câmera. Automático: os ícones acompanham "
-                             "o que você usa, PlayStation, Xbox ou Nintendo para o controle que você apertou por "
+                             "Espaço, clique esquerdo...) e o mouse para a câmera. Automático: os ícones acompanham o "
+                             "que você usa, PlayStation, Xbox ou Nintendo para o controle que você apertou por "
                              "último, PC para o teclado e o mouse, e mudam enquanto você joga (jogo 1.4.3). Nele, a "
-                             "troca entre Automático, Xbox, PlayStation e PC aparece na hora; a troca para o "
-                             "Nintendo ou a partir dele exige reiniciar, como qualquer troca nas outras versões do "
-                             "jogo, porque o jogo lê os ícones ao iniciar. Onde a troca ao vivo está desligada, o "
-                             "Automático escolhe uma vez, para o controle conectado quando o jogo inicia, e ícones "
-                             "de PC sem nenhum. Eles fazem parte dos arquivos do jogo, então um botão remapeado em "
-                             "Controles continua com o ícone antigo na tela.",
+                             "troca entre Automático, Nintendo, Xbox, PlayStation e PC aparece na hora; nas outras "
+                             "versões do jogo qualquer troca exige reiniciar, porque o jogo lê os ícones ao iniciar. "
+                             "Onde a troca ao vivo está desligada, o Automático escolhe uma vez, para o controle "
+                             "conectado quando o jogo inicia, e ícones de PC sem nenhum. Eles fazem parte dos "
+                             "arquivos do jogo, então um botão remapeado em Controles continua com o ícone antigo na "
+                             "tela.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -2751,17 +2750,17 @@ static const char *const text_zh_hans[UI_TEXT_COUNT] = {
     [UI_MENU_HDR_UI] = "HUD 和菜单亮度",
     [UI_MENU_HDR_UI_DESC] = "HUD 和本菜单白色的尼特值。",
     [UI_MENU_PROMPTS] = "按键提示",
-    [UI_MENU_PROMPTS_DESC] = "游戏的按键提示显示哪种手柄的按键。Nintendo：游戏原有的提示。Xbox：LB、RB、LT、RT、Menu"
-                             "、View 和十字键，以及上方布局所按下的按键上标注的 A、B、X、Y（使用 Nintendo（A 在右）时"
-                             "右侧按键标为 B，因此 A 的提示显示 B）。PlayStation：PlayStation 手柄上的符号（○ × △ □、"
-                             "L1、R1、L2、R2、Options 和 Share），显示在上方布局所按下的按键上。PC：键盘默认布局的按"
-                             "键和鼠标按键（E、Shift、空格、左键……），镜头用鼠标。自动：提示跟随你正在使用的输入，最"
-                             "后按下的手柄显示 PlayStation、Xbox 或 Nintendo 提示，键盘和鼠标显示 PC 提示，并会在游戏"
-                             "过程中切换（游戏 1.4.3）。在该版本中，“自动”、Xbox、PlayStation 和 PC 之间的切换立即生"
-                             "效；切换到 Nintendo 或从 Nintendo 切换走需要重启，其他游戏版本上的任何切换也一样，因为"
-                             "游戏在启动时读取按键提示。未启用实时切换时，“自动”只在游戏启动时按已连接的手柄选择一次"
-                             "，没有手柄时为 PC 提示。提示属于游戏文件，在“操作”中重新映射的按键在屏幕上仍显示原来的"
-                             "提示。",
+    [UI_MENU_PROMPTS_DESC] = "游戏的按键提示显示哪种手柄的按键。Nintendo：游戏原有的提示。Xbox：LB、RB、LT、RT、Menu、"
+                             "View 和十字键，以及上方布局所按下的按键上标注的 A、B、X、Y（使用 Nintendo（A "
+                             "在右）时右侧按键标为 B，因此 A 的提示显示 B）。PlayStation：PlayStation 手柄上的符号（○ "
+                             "× △ □、L1、R1、L2、R2、Options 和 Share），显示在上方布局所按下的按键上。PC：键盘默认布"
+                             "局的按键和鼠标按键（E、Shift、空格、左键……），镜头用鼠标。自动：提示跟随你正在使用的输入"
+                             "，最后按下的手柄显示 PlayStation、Xbox 或 Nintendo 提示，键盘和鼠标显示 PC "
+                             "提示，并会在游戏过程中切换（游戏 "
+                             "1.4.3）。在该版本中，“自动”、Nintendo、Xbox、PlayStation 和 PC 之间的切换立即生效；在其"
+                             "他游戏版本上任何切换都需要重启，因为游戏在启动时读取按键提示。未启用实时切换时，“自动”只"
+                             "在游戏启动时按已连接的手柄选择一次，没有手柄时为 PC "
+                             "提示。提示属于游戏文件，在“操作”中重新映射的按键在屏幕上仍显示原来的提示。",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -3336,22 +3335,22 @@ static const char *const text_de[UI_TEXT_COUNT] = {
     [UI_MENU_PAD_LAYOUT_XBOX] = "Xbox (A unten)",
     [UI_MENU_PAD_LAYOUT_IN_USE] = "aktiv: %s",
     [UI_MENU_PROMPTS] = "Tastensymbole",
-    [UI_MENU_PROMPTS_DESC] = "Welche Controller-Tasten die Tastensymbole des Spiels zeigen. Nintendo: die eigenen "
-                             "des Spiels. Xbox: LB, RB, LT, RT, Menü, Ansicht und ein Steuerkreuz, dazu A, B, X und "
-                             "Y so, wie die Taste beschriftet ist, die die Tastenbelegung oben drückt (mit Nintendo "
-                             "(A rechts) ist die rechte Taste mit B beschriftet, daher zeigen die Symbole für A ein "
-                             "B). PlayStation: die Formen auf einem PlayStation-Controller (○ × △ □, L1, R1, L2, R2, "
+    [UI_MENU_PROMPTS_DESC] = "Welche Controller-Tasten die Tastensymbole des Spiels zeigen. Nintendo: die eigenen des "
+                             "Spiels. Xbox: LB, RB, LT, RT, Menü, Ansicht und ein Steuerkreuz, dazu A, B, X und Y so, "
+                             "wie die Taste beschriftet ist, die die Tastenbelegung oben drückt (mit Nintendo (A "
+                             "rechts) ist die rechte Taste mit B beschriftet, daher zeigen die Symbole für A ein B). "
+                             "PlayStation: die Formen auf einem PlayStation-Controller (○ × △ □, L1, R1, L2, R2, "
                              "Options und Share) auf der Taste, die die Tastenbelegung oben drückt. PC: die Tasten "
                              "und Maustasten der Standardbelegung der Tastatur (E, Umschalt, Leertaste, "
                              "Linksklick...) und die Maus für die Kamera. Automatisch: die Symbole folgen deiner "
                              "Eingabe, PlayStation, Xbox oder Nintendo für den Controller, den du zuletzt gedrückt "
                              "hast, PC für Tastatur und Maus, und wechseln während des Spielens (Spiel 1.4.3). Dort "
-                             "gilt ein Wechsel zwischen Automatisch, Xbox, PlayStation und PC sofort; ein Wechsel zu "
-                             "Nintendo oder davon weg braucht einen Neustart, wie jeder Wechsel bei den anderen "
-                             "Spielversionen, weil das Spiel seine Symbole beim Start liest. Wo der Live-Wechsel aus "
-                             "ist, wählt Automatisch einmal, für den beim Start des Spiels angeschlossenen "
-                             "Controller, ohne Controller die für PC. Sie sind Teil der Spieldateien, daher behält "
-                             "eine Taste, die du unter Steuerung umbelegst, ihr altes Symbol auf dem Bildschirm.",
+                             "gilt ein Wechsel zwischen Automatisch, Nintendo, Xbox, PlayStation und PC sofort; bei "
+                             "den anderen Spielversionen braucht jeder Wechsel einen Neustart, weil das Spiel seine "
+                             "Symbole beim Start liest. Wo der Live-Wechsel aus ist, wählt Automatisch einmal, für "
+                             "den beim Start des Spiels angeschlossenen Controller, ohne Controller die für PC. Sie "
+                             "sind Teil der Spieldateien, daher behält eine Taste, die du unter Steuerung umbelegst, "
+                             "ihr altes Symbol auf dem Bildschirm.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -4300,21 +4299,20 @@ static const char *const text_fr[UI_TEXT_COUNT] = {
     [UI_MENU_PROMPTS] = "Icônes des boutons",
     [UI_MENU_PROMPTS_DESC] = "La manette dont les indications du jeu montrent les boutons. Nintendo : celles du jeu. "
                              "Xbox : LB, RB, LT, RT, Menu, Affichage et une croix directionnelle, et A, B, X et Y "
-                             "tels qu'inscrits sur le bouton qu'actionne la disposition ci-dessus (avec Nintendo (A "
-                             "à droite), le bouton de droite porte l'inscription B, donc les indications pour A "
-                             "montrent B). PlayStation : les symboles d'une manette PlayStation (○ × △ □, L1, R1, "
-                             "L2, R2, Options et Share), sur le bouton qu'actionne la disposition ci-dessus. PC : "
-                             "les touches et boutons de souris de la disposition du clavier par défaut (E, Maj, "
-                             "Espace, clic gauche...) et la souris pour la caméra. Automatique : les indications "
-                             "suivent ce que vous utilisez, celles de PlayStation, Xbox ou Nintendo pour la dernière "
-                             "manette touchée, celles du PC pour le clavier et la souris, et changent pendant que "
-                             "vous jouez (jeu 1.4.3). Sur cette version, un changement entre Automatique, Xbox, "
-                             "PlayStation et PC se voit tout de suite ; passer à Nintendo ou le quitter demande un "
-                             "redémarrage, comme tout changement sur les autres versions du jeu, car le jeu lit ses "
-                             "indications au démarrage. Sans le changement en direct, Automatique choisit une fois, "
-                             "pour la manette branchée au démarrage du jeu, celles du PC sans manette. Elles font "
-                             "partie des fichiers du jeu, donc un bouton réattribué dans Commandes garde son "
-                             "ancienne indication à l'écran.",
+                             "tels qu'inscrits sur le bouton qu'actionne la disposition ci-dessus (avec Nintendo (A à "
+                             "droite), le bouton de droite porte l'inscription B, donc les indications pour A "
+                             "montrent B). PlayStation : les symboles d'une manette PlayStation (○ × △ □, L1, R1, L2, "
+                             "R2, Options et Share), sur le bouton qu'actionne la disposition ci-dessus. PC : les "
+                             "touches et boutons de souris de la disposition du clavier par défaut (E, Maj, Espace, "
+                             "clic gauche...) et la souris pour la caméra. Automatique : les indications suivent ce "
+                             "que vous utilisez, celles de PlayStation, Xbox ou Nintendo pour la dernière manette "
+                             "touchée, celles du PC pour le clavier et la souris, et changent pendant que vous jouez "
+                             "(jeu 1.4.3). Sur cette version, un changement entre Automatique, Nintendo, Xbox, "
+                             "PlayStation et PC se voit tout de suite ; sur les autres versions du jeu, tout "
+                             "changement demande un redémarrage, car le jeu lit ses indications au démarrage. Sans le "
+                             "changement en direct, Automatique choisit une fois, pour la manette branchée au "
+                             "démarrage du jeu, celles du PC sans manette. Elles font partie des fichiers du jeu, "
+                             "donc un bouton réattribué dans Commandes garde son ancienne indication à l'écran.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -5283,12 +5281,12 @@ static const char *const text_es[UI_TEXT_COUNT] = {
                              "ratón para la cámara. Automático: los avisos siguen lo que usas, los de PlayStation, "
                              "Xbox o Nintendo para el último mando que pulsaste, los de PC para el teclado y el "
                              "ratón, y cambian mientras juegas (juego 1.4.3). En esa versión, el cambio entre "
-                             "Automático, Xbox, PlayStation y PC se ve al instante; el cambio a Nintendo o desde "
-                             "Nintendo requiere reiniciar, como cualquier cambio en las demás versiones del juego, "
-                             "porque el juego lee sus avisos al iniciar. Donde el cambio en vivo está desactivado, "
-                             "Automático elige una vez, para el mando conectado cuando se inicia el juego, y los de "
-                             "PC sin ninguno. Forman parte de los archivos del juego, así que un botón que reasignes "
-                             "en Controles mantiene su aviso anterior en pantalla.",
+                             "Automático, Nintendo, Xbox, PlayStation y PC se ve al instante; en las demás versiones "
+                             "del juego cualquier cambio requiere reiniciar, porque el juego lee sus avisos al "
+                             "iniciar. Donde el cambio en vivo está desactivado, Automático elige una vez, para el "
+                             "mando conectado cuando se inicia el juego, y los de PC sin ninguno. Forman parte de los "
+                             "archivos del juego, así que un botón que reasignes en Controles mantiene su aviso "
+                             "anterior en pantalla.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -6241,19 +6239,18 @@ static const char *const text_it[UI_TEXT_COUNT] = {
                              "quelli del gioco. Xbox: LB, RB, LT, RT, Menu, View e una croce, e A, B, X e Y come "
                              "indicati sul pulsante che preme la disposizione sopra (con Nintendo (A a destra) il "
                              "pulsante destro è indicato come B, quindi i suggerimenti per A mostrano B). "
-                             "PlayStation: i simboli di un controller PlayStation (○ × △ □, L1, R1, L2, R2, Options "
-                             "e Share), sul pulsante che preme la disposizione sopra. PC: i tasti e i pulsanti del "
+                             "PlayStation: i simboli di un controller PlayStation (○ × △ □, L1, R1, L2, R2, Options e "
+                             "Share), sul pulsante che preme la disposizione sopra. PC: i tasti e i pulsanti del "
                              "mouse della disposizione predefinita della tastiera (E, Maiusc, Spazio, clic "
                              "sinistro...) e il mouse per la telecamera. Automatico: i suggerimenti seguono ciò che "
-                             "usi, quelli di PlayStation, Xbox o Nintendo per l'ultimo controller premuto, quelli "
-                             "del PC per tastiera e mouse, e cambiano mentre giochi (gioco 1.4.3). In quella "
-                             "versione il passaggio tra Automatico, Xbox, PlayStation e PC si vede subito; il "
-                             "passaggio a Nintendo o da Nintendo richiede il riavvio, come ogni cambio nelle altre "
-                             "versioni del gioco, perché il gioco legge i suggerimenti all'avvio. Dove il cambio dal "
-                             "vivo è disattivato, Automatico sceglie una volta, per il controller collegato "
-                             "all'avvio del gioco, quelli del PC senza controller. Fanno parte dei file del gioco, "
-                             "quindi un pulsante che riassegni in Comandi mantiene sullo schermo il suo vecchio "
-                             "suggerimento.",
+                             "usi, quelli di PlayStation, Xbox o Nintendo per l'ultimo controller premuto, quelli del "
+                             "PC per tastiera e mouse, e cambiano mentre giochi (gioco 1.4.3). In quella versione il "
+                             "passaggio tra Automatico, Nintendo, Xbox, PlayStation e PC si vede subito; nelle altre "
+                             "versioni del gioco ogni cambio richiede il riavvio, perché il gioco legge i "
+                             "suggerimenti all'avvio. Dove il cambio dal vivo è disattivato, Automatico sceglie una "
+                             "volta, per il controller collegato all'avvio del gioco, quelli del PC senza controller. "
+                             "Fanno parte dei file del gioco, quindi un pulsante che riassegni in Comandi mantiene "
+                             "sullo schermo il suo vecchio suggerimento.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -7205,16 +7202,16 @@ static const char *const text_nl[UI_TEXT_COUNT] = {
                              "rechts) heet de rechterknop B, dus de aanwijzingen voor A tonen B). PlayStation: de "
                              "symbolen op een PlayStation-controller (○ × △ □, L1, R1, L2, R2, Options en Share), op "
                              "de knop die de knopindeling hierboven indrukt. PC: de toetsen en muisknoppen van de "
-                             "standaardindeling van het toetsenbord (E, Shift, Spatie, linkerklik...) en de muis "
-                             "voor de camera. Automatisch: de aanwijzingen volgen wat je gebruikt, die van "
-                             "PlayStation, Xbox of Nintendo voor de controller die je het laatst indrukte, die van "
-                             "PC voor toetsenbord en muis, en wisselen terwijl je speelt (spel 1.4.3). Daar werkt "
-                             "een wissel tussen Automatisch, Xbox, PlayStation en PC meteen; een wissel naar of van "
-                             "Nintendo werkt pas na een herstart, net als elke wissel bij de andere spelversies, "
-                             "omdat het spel zijn aanwijzingen bij de start leest. Waar live wisselen uit staat, "
-                             "kiest Automatisch één keer, voor de controller die bij de start van het spel is "
-                             "aangesloten, en die van PC zonder controller. Ze horen bij de spelbestanden, dus een "
-                             "knop die je bij Besturing omzet, houdt zijn oude aanwijzing op het scherm.",
+                             "standaardindeling van het toetsenbord (E, Shift, Spatie, linkerklik...) en de muis voor "
+                             "de camera. Automatisch: de aanwijzingen volgen wat je gebruikt, die van PlayStation, "
+                             "Xbox of Nintendo voor de controller die je het laatst indrukte, die van PC voor "
+                             "toetsenbord en muis, en wisselen terwijl je speelt (spel 1.4.3). Daar werkt een wissel "
+                             "tussen Automatisch, Nintendo, Xbox, PlayStation en PC meteen; bij de andere spelversies "
+                             "werkt elke wissel pas na een herstart, omdat het spel zijn aanwijzingen bij de start "
+                             "leest. Waar live wisselen uit staat, kiest Automatisch één keer, voor de controller die "
+                             "bij de start van het spel is aangesloten, en die van PC zonder controller. Ze horen bij "
+                             "de spelbestanden, dus een knop die je bij Besturing omzet, houdt zijn oude aanwijzing "
+                             "op het scherm.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -8083,20 +8080,21 @@ static const char *const text_ja[UI_TEXT_COUNT] = {
     [UI_MENU_PAD_LAYOUT_XBOX] = "Xbox (A が下)",
     [UI_MENU_PAD_LAYOUT_IN_USE] = "使用中: %s",
     [UI_MENU_PROMPTS] = "ボタン表示",
-    [UI_MENU_PROMPTS_DESC] = "ゲームのボタン表示にどのコントローラーのボタンを使うかです。Nintendo: ゲーム本来の表示"
-                             "。Xbox: LB、RB、LT、RT、Menu、View、十字キー、そして上のボタン配置で押されるボタンの表"
-                             "記どおりの A、B、X、Y (Nintendo (A が右) では右のボタンの表記は B なので、A の表示は B "
-                             "になります)。PlayStation: PlayStation コントローラーの記号 (○ × △ □、L1、R1、L2、R2、"
-                             "Options、Share) を、上のボタン配置で押されるボタンに合わせて表示します。PC: キーボード"
-                             "の既定の配置のキーとマウスボタン (E、Shift、スペース、左クリック...) と、カメラ用のマウ"
-                             "ス。自動: 使っている入力に合わせ、最後に押したコントローラーなら PlayStation、Xbox、"
-                             "Nintendo の表示、キーボードとマウスなら PC の表示にして、プレイ中に切り替えます (ゲー"
-                             "ム 1.4.3)。この版では、自動、Xbox、PlayStation、PC の間の切り替えはすぐに反映されます。"
-                             "Nintendo への切り替えと Nintendo からの切り替えは、ゲームが起動時にボタン表示を読み込む"
-                             "ため再起動後に反映されます (他のゲームの版ではどの切り替えも同様です)。ライブ切り替えが"
-                             "オフの場合、自動はゲーム起動時に接続されているコントローラーに合わせて一度だけ選び、な"
-                             "ければ PC の表示にします。ボタン表示はゲームのファイルの一部なので、「操作」で割り当て"
-                             "を変えたボタンは、画面上では元の表示のままです。",
+    [UI_MENU_PROMPTS_DESC] = "ゲームのボタン表示にどのコントローラーのボタンを使うかです。Nintendo: "
+                             "ゲーム本来の表示。Xbox: LB、RB、LT、RT、Menu、View、十字キー、そして上のボタン配置で押さ"
+                             "れるボタンの表記どおりの A、B、X、Y (Nintendo (A が右) では右のボタンの表記は B "
+                             "なので、A の表示は B になります)。PlayStation: PlayStation コントローラーの記号 (○ × △ "
+                             "□、L1、R1、L2、R2、Options、Share) "
+                             "を、上のボタン配置で押されるボタンに合わせて表示します。PC: "
+                             "キーボードの既定の配置のキーとマウスボタン (E、Shift、スペース、左クリック...) "
+                             "と、カメラ用のマウス。自動: 使っている入力に合わせ、最後に押したコントローラーなら "
+                             "PlayStation、Xbox、Nintendo の表示、キーボードとマウスなら PC "
+                             "の表示にして、プレイ中に切り替えます (ゲーム "
+                             "1.4.3)。この版では、自動、Nintendo、Xbox、PlayStation、PC の間の切り替えはすぐに反映され"
+                             "ます。他のゲームの版では、ゲームが起動時にボタン表示を読み込むため、どの切り替えも再起動"
+                             "後に反映されます。ライブ切り替えがオフの場合、自動はゲーム起動時に接続されているコントロ"
+                             "ーラーに合わせて一度だけ選び、なければ PC の表示にします。ボタン表示はゲームのファイルの"
+                             "一部なので、「操作」で割り当てを変えたボタンは、画面上では元の表示のままです。",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -8888,17 +8886,17 @@ static const char *const text_ko[UI_TEXT_COUNT] = {
     [UI_MENU_PROMPTS] = "버튼 표시",
     [UI_MENU_PROMPTS_DESC] = "게임의 버튼 표시가 어느 컨트롤러의 버튼을 보여 줄지입니다. Nintendo: 게임 원래 표시. "
                              "Xbox: LB, RB, LT, RT, Menu, View, 방향 패드 십자, 그리고 A, B, X, Y는 위의 버튼 배치가 "
-                             "누르는 버튼의 표기대로 표시합니다(Nintendo (A가 오른쪽)에서는 오른쪽 버튼이 B로 표기되"
-                             "므로 A의 표시가 B가 됩니다). PlayStation: PlayStation 컨트롤러의 기호(○ × △ □, L1, R1, "
-                             "L2, R2, Options, Share)를 위의 버튼 배치가 누르는 버튼에 표시합니다. PC: 키보드 기본 배"
-                             "치의 키와 마우스 버튼(E, Shift, 스페이스, 왼쪽 클릭...)과 카메라용 마우스. 자동: 사용 "
-                             "중인 입력에 맞춰 마지막에 누른 컨트롤러면 PlayStation, Xbox, Nintendo 표시를, 키보드와 "
-                             "마우스면 PC 표시를 쓰고 플레이 중에 바꿉니다(게임 1.4.3). 이 버전에서는 자동, Xbox, "
-                             "PlayStation, PC 사이의 전환이 바로 적용되고, Nintendo로 또는 Nintendo에서 바꾸는 전환"
-                             "은 게임이 시작할 때 버튼 표시를 읽으므로 재시작 후 바뀝니다(다른 게임 버전에서는 모든 "
-                             "전환이 그렇습니다). 실시간 전환이 꺼져 있으면 자동은 게임을 시작할 때 연결된 컨트롤러"
-                             "에 맞춰 한 번만 고르고, 컨트롤러가 없으면 PC 표시를 씁니다. 버튼 표시는 게임 파일의 일"
-                             "부라서 '조작' 탭에서 다시 지정한 버튼에는 화면에 예전 표시가 남습니다.",
+                             "누르는 버튼의 표기대로 표시합니다(Nintendo (A가 오른쪽)에서는 오른쪽 버튼이 B로 "
+                             "표기되므로 A의 표시가 B가 됩니다). PlayStation: PlayStation 컨트롤러의 기호(○ × △ □, "
+                             "L1, R1, L2, R2, Options, Share)를 위의 버튼 배치가 누르는 버튼에 표시합니다. PC: 키보드 "
+                             "기본 배치의 키와 마우스 버튼(E, Shift, 스페이스, 왼쪽 클릭...)과 카메라용 마우스. 자동: "
+                             "사용 중인 입력에 맞춰 마지막에 누른 컨트롤러면 PlayStation, Xbox, Nintendo 표시를, "
+                             "키보드와 마우스면 PC 표시를 쓰고 플레이 중에 바꿉니다(게임 1.4.3). 이 버전에서는 자동, "
+                             "Nintendo, Xbox, PlayStation, PC 사이의 전환이 바로 적용됩니다. 다른 게임 버전에서는 "
+                             "게임이 시작할 때 버튼 표시를 읽으므로 모든 전환이 재시작 후 바뀝니다. 실시간 전환이 "
+                             "꺼져 있으면 자동은 게임을 시작할 때 연결된 컨트롤러에 맞춰 한 번만 고르고, 컨트롤러가 "
+                             "없으면 PC 표시를 씁니다. 버튼 표시는 게임 파일의 일부라서 '조작' 탭에서 다시 지정한 "
+                             "버튼에는 화면에 예전 표시가 남습니다.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo",
     [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation",
@@ -9672,19 +9670,19 @@ static const char *const text_vi[UI_TEXT_COUNT] = {
     [UI_MENU_PAD_LAYOUT_XBOX] = "Xbox (A phía dưới)",
     [UI_MENU_PAD_LAYOUT_IN_USE] = "đang dùng: %s",
     [UI_MENU_PROMPTS] = "Biểu tượng nút",
-    [UI_MENU_PROMPTS_DESC] = "Biểu tượng nút của tay cầm nào hiện trong game. Nintendo: của chính game. Xbox: LB, "
-                             "RB, LT, RT, Menu, View và chữ thập, cùng A, B, X, Y như ghi trên nút mà bố cục ở trên "
-                             "nhấn (với Nintendo (A bên phải), nút bên phải mang nhãn B, nên biểu tượng cho A hiện "
-                             "B). PlayStation: các hình trên tay cầm PlayStation (○ × △ □, L1, R1, L2, R2, Options "
-                             "và Share), trên nút mà bố cục ở trên nhấn. PC: các phím và nút chuột của bố cục bàn "
-                             "phím mặc định (E, Shift, Space, nhấp trái...) và chuột cho camera. Tự động: biểu tượng "
-                             "theo thiết bị bạn đang dùng, PlayStation, Xbox hoặc Nintendo cho tay cầm bạn nhấn gần "
-                             "nhất, PC cho bàn phím và chuột, và đổi ngay khi bạn chơi (game 1.4.3). Ở bản này, việc "
-                             "đổi giữa Tự động, Xbox, PlayStation và PC có hiệu lực ngay; đổi sang hoặc từ Nintendo "
-                             "cần khởi động lại, cũng như mọi thay đổi ở các bản game khác, vì game đọc biểu tượng "
-                             "khi khởi động. Khi đổi trực tiếp bị tắt, Tự động chọn một lần cho tay cầm đang kết nối "
-                             "khi game khởi động, và biểu tượng PC khi không có tay cầm. Chúng nằm trong tệp của "
-                             "game, nên nút bạn gán lại trong Điều khiển vẫn giữ biểu tượng cũ trên màn hình.",
+    [UI_MENU_PROMPTS_DESC] = "Biểu tượng nút của tay cầm nào hiện trong game. Nintendo: của chính game. Xbox: LB, RB, "
+                             "LT, RT, Menu, View và chữ thập, cùng A, B, X, Y như ghi trên nút mà bố cục ở trên nhấn "
+                             "(với Nintendo (A bên phải), nút bên phải mang nhãn B, nên biểu tượng cho A hiện B). "
+                             "PlayStation: các hình trên tay cầm PlayStation (○ × △ □, L1, R1, L2, R2, Options và "
+                             "Share), trên nút mà bố cục ở trên nhấn. PC: các phím và nút chuột của bố cục bàn phím "
+                             "mặc định (E, Shift, Space, nhấp trái...) và chuột cho camera. Tự động: biểu tượng theo "
+                             "thiết bị bạn đang dùng, PlayStation, Xbox hoặc Nintendo cho tay cầm bạn nhấn gần nhất, "
+                             "PC cho bàn phím và chuột, và đổi ngay khi bạn chơi (game 1.4.3). Ở bản này, việc đổi "
+                             "giữa Tự động, Nintendo, Xbox, PlayStation và PC có hiệu lực ngay; ở các bản game khác "
+                             "mọi thay đổi đều cần khởi động lại, vì game đọc biểu tượng khi khởi động. Khi đổi trực "
+                             "tiếp bị tắt, Tự động chọn một lần cho tay cầm đang kết nối khi game khởi động, và biểu "
+                             "tượng PC khi không có tay cầm. Chúng nằm trong tệp của game, nên nút bạn gán lại trong "
+                             "Điều khiển vẫn giữ biểu tượng cũ trên màn hình.",
     [UI_MENU_PROMPTS_NINTENDO] = "Nintendo", [UI_MENU_PROMPTS_XBOX] = "Xbox",
     [UI_MENU_PROMPTS_PLAYSTATION] = "PlayStation", [UI_MENU_PROMPTS_PC] = "PC",
     [UI_MENU_PROMPTS_MISSING] = "thiếu tệp biểu tượng: hãy chạy lại trình cài đặt",

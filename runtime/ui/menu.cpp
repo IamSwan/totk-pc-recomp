@@ -1061,7 +1061,7 @@ static void rows_freecam(void) {
 
 // The note under the prompts. The settings name a folder of prompts (romfs_prompts_want: the prompts and the pad
 // layout, as a layout that puts A on the right button needs the face buttons named the other way round; the live
-// folder, which holds every style, for Automatic on 1.4.3), but the game reads its fonts and UI archive once at start
+// folder, which holds every style, for every value on 1.4.3), but the game reads its fonts and UI archive once at start
 // (romfs.c overlay_init). While the folder in use differs: when the
 // install lacks the one asked for (folders_tick looked), that it is being made in the background, or that it is
 // missing (no setup's tools) or could not be made; else why it was left out at start (damaged, a RomFS mod with the
@@ -1072,6 +1072,10 @@ static const char *prompts_note(bool *restart) {
     const char *used = romfs_prompts();
     const char *want = romfs_prompts_want();
     if (want == used || (want && used && !strcmp(want, used))) return nullptr;
+    // Nintendo with no prompts folder loaded (1.4.3: live asked for, not loaded): the game's own prompts are what shows,
+    // whatever the reason live is off (romfs_prompts_off); folders_tick still makes the folder in the background.
+    if (!used && input_prompts_pick(cfg_get("TOTK_PROMPTS"), cfg_value("TOTK_PAD_LAYOUT")) == PROMPTS_NINTENDO)
+        return nullptr;
     // A game resolution of another shape needs a folder of its own for the prompts (<folder>-<w>x<h>, one per shape).
     // The setup writes it for the shapes of the displays it saw and the prompts totk.ini had then; at another shape
     // the shape is the reason, not a damaged install.
@@ -1092,8 +1096,8 @@ static const char *prompts_note(bool *restart) {
 
 // The note under the prompts while they are Automatic and nothing else needs saying. With the live folder loaded
 // (romfs.c overlay_init) the prompts follow the input the player uses, and the note names the style shown now
-// (input.c input_prompts_active), which stays what it was when the menu opened (the switch is blocked while the menu is
-// open) and follows the player's pad or mouse again once it closes; else the style
+// (input.c input_prompts_active), which follows the input used while the menu is open too (keys, mouse and pad used in
+// the menu count; only a text entry blocks the switch); else the style
 // the game picked from the controller connected at start ("in use: PlayStation", as pad_layout_note does for the
 // layout), which stays until restart (romfs.c romfs_prompts_pick). NULL for any other value.
 static const char *prompts_auto_note(void) {

@@ -51,8 +51,9 @@ static SDL_GamepadType pad_type_for_id(SDL_JoystickID id);
 // The prompt style the input method the player activated last calls for (prompts_switch.h). The poll feeds it, under
 // `lock`: the open pad's presses, trigger and stick crossings and touchpad finger (pad_read), the keyboard and the
 // mouse's buttons and real motion (poll_merged). Any thread reads the result (input_prompts_active); the live prompts
-// follow it (prompts_live.c). While the settings menu or a text entry is open the switch is blocked
-// (prompts_switch_block): the style stays what it was when it opened.
+// follow it (prompts_live.c). While a text entry is open the switch is blocked (prompts_switch_block): the style stays
+// what it was when it opened. The settings menu does not block it: keys, mouse and pad used in the menu count, so the menu's
+// "now:" note follows them (window keys never count, prompts_switch.h).
 static PromptsSwitch psw = {.style = PROMPTS_NINTENDO, .want = -1};
 static volatile int32_t g_prompts_style = PROMPTS_NINTENDO;
 static int psw_pad_style = PROMPTS_XBOX;   // the open gamepad's style (input_prompts_for_pad), set where it is opened
@@ -1187,7 +1188,7 @@ static void psw_pad(const uint8_t raw[PAD_COUNT], const int32_t sl[2], const int
         if (raw[p]) r.buttons |= 1u << p;
     r.stick[0] = abs(sl[0]) > abs(sl[1]) ? abs(sl[0]) : abs(sl[1]);
     r.stick[1] = abs(sr[0]) > abs(sr[1]) ? abs(sr[0]) : abs(sr[1]);
-    prompts_switch_block(&psw, g_menu || g_block);
+    prompts_switch_block(&psw, g_block);
     psw_note(prompts_switch_pad(&psw, psw_pad_style, &r, plat_now_ns()));
 }
 
@@ -1377,7 +1378,8 @@ static void poll_merged(uint64_t *buttons, int32_t *lx, int32_t *ly, int32_t *rx
             int menu_pointer = !cap && menu_cursor_pointer() && ikb_pointer(&pointer_x, &pointer_y);
             // psw_keys: what the prompt switch counts as the keyboard and the mouse in use: the keys as held, and a mouse
             // button as pressed by the mouse itself (not the touchpad click) where its click acts (the cursor captured, or
-            // a game menu's pointer), not the click that captures the window
+            // a game menu's pointer, or the settings menu is open: its clicks are the mouse's use), not the click that
+            // captures the window
             uint8_t psw_keys[KEY_COUNT] = {0};
             for (int k = 1; k < KEY_COUNT; k++) {
                 int raw = ikb_down(k);
@@ -1386,12 +1388,12 @@ static void poll_merged(uint64_t *buttons, int32_t *lx, int32_t *ly, int32_t *rx
                 if (k < KEY_MOUSE_L || k > KEY_MOUSE_X2) { psw_keys[k] = (uint8_t)raw; continue; }
                 if (cap && !was_captured) mouse_ignore[k] = down[k];
                 if (!down[k]) mouse_ignore[k] = 0;
-                psw_keys[k] = (uint8_t)(raw && !mouse_ignore[k] && (cap || menu_pointer));
+                psw_keys[k] = (uint8_t)(raw && !mouse_ignore[k] && (cap || menu_pointer || g_menu == 1));
                 int counts = cap || (menu_pointer && k != KEY_MOUSE_L && k != KEY_MOUSE_R);
                 if (!counts || mouse_ignore[k]) down[k] = 0;
             }
             uint64_t psw_now = plat_now_ns();
-            prompts_switch_block(&psw, g_menu || g_block);
+            prompts_switch_block(&psw, g_block);
             psw_note(prompts_switch_keys(&psw, psw_keys, psw_now));
             was_captured = cap;
             // On the Purah Pad's map (menu_cursor.c finds it, TOTK_MAP_CLICK) the left mouse button presses A at the

@@ -14,7 +14,8 @@
 //  - A change applies at once, unless the previous one is under PSW_DWELL_NS old: then it waits and applies when the
 //    dwell ends, if it is still the latest request. A use that keeps the style shown cancels what was waiting, so two
 //    devices used together (a stick and the mouse camera) change the prompts at most twice a second.
-//  - While blocked (the host menu or a text entry open) nothing counts, though the held state is still followed.
+//  - While blocked (a text entry open; input.c does not block for the host menu) nothing counts, though the held state is
+//    still followed.
 #pragma once
 #include <stdint.h>
 #include <string.h>
@@ -81,7 +82,7 @@ static inline int prompts_switch_tick(PromptsSwitch *s, uint64_t now) {
     return 1;
 }
 
-// The host menu or a text entry opens (1) or closes (0).
+// A text entry opens (1) or closes (0).
 static inline void prompts_switch_block(PromptsSwitch *s, int on) {
     s->blocked = on != 0;
     if (on) s->gate_sum = 0;

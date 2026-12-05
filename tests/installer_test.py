@@ -1211,13 +1211,12 @@ class ShapesTest(unittest.TestCase):
         self.assertEqual(screens.prompts_style('pad_layout = nintendo\nprompts = Auto', live=True), 'live')
         self.assertEqual(screens.prompts_style('pad_layout = xbox\nTOTK_PROMPTS = "auto"', live=True), 'live')
 
-    def test_prompts_style_on_1_4_3_is_the_live_folder_for_every_style_but_nintendo(self):
+    def test_prompts_style_on_1_4_3_is_the_live_folder_for_every_style(self):
         texts = ('prompts = pc', 'prompts = xbox', 'pad_layout = nintendo\nprompts = xbox', 'pad_layout = xbox_prompts',
-                 'prompts = playstation', 'pad_layout = nintendo\nprompts = PS', 'prompts = auto')
+                 'prompts = playstation', 'pad_layout = nintendo\nprompts = PS', 'prompts = auto', '', 'prompts = nintendo',
+                 'pad_layout = nintendo')
         self.assertEqual([screens.prompts_style(t, live=True) for t in texts], ['live'] * len(texts))
-        self.assertEqual([screens.prompts_style(t, live=True) for t in ('', 'prompts = nintendo', 'pad_layout = nintendo')],
-                         [None, None, None])
-        self.assertEqual(screens.wanted(self.dest / 'none', [(3440, 1440)], live=True)[1], None)
+        self.assertEqual(screens.wanted(self.dest / 'none', [(3440, 1440)], live=True)[1], 'live')
         (self.dest / 'totk.ini').write_text('prompts = pc\n')
         self.assertEqual(screens.wanted(self.dest, [(3440, 1440)], live=True)[1], 'live')
         self.assertEqual(screens.wanted(self.dest, [(3440, 1440)])[1], 'pc')
@@ -1500,7 +1499,7 @@ class ShapesTest(unittest.TestCase):
         self.assertEqual(self.calls[1][self.calls[1].index('--prompts') + 1], 'live')
         self.assertNotIn('--binds', self.calls[0])
 
-    def test_fixed_styles_on_1_4_3_shape_the_live_folder_not_their_own(self):
+    def test_every_style_on_1_4_3_shapes_the_live_folder_not_their_own(self):
         self.game = '1.4.3'
         screens.displays = lambda: [(3440, 1440)]
         (self.dest / 'romfs-patches-live').mkdir()
@@ -1525,10 +1524,17 @@ class ShapesTest(unittest.TestCase):
         key = steps.Shapes().key(self.ctx)
         self.ctx.keys['pc_prompts'] = 'b'
         self.assertNotEqual(steps.Shapes().key(self.ctx), key)
-        # Nintendo's prompts need no prompts folder at any shape
-        (self.dest / 'totk.ini').write_text('prompts = nintendo\n')
-        self.ctx.shapes_wanted = screens.wanted(self.dest, live=True)
-        self.assertEqual(steps.Shapes().run(self.ctx)['folders'], ['romfs-patches-2560x1080', 'romfs-patches-3440x1440'])
+        # Nintendo's prompts are the live folder's variant 0: its shaped folders are written too (also without a totk.ini)
+        for ini in ('prompts = nintendo\n', None):
+            with self.subTest(ini=ini):
+                if ini is None:
+                    (self.dest / 'totk.ini').unlink()
+                else:
+                    (self.dest / 'totk.ini').write_text(ini)
+                self.ctx.shapes_wanted = screens.wanted(self.dest, live=True)
+                self.assertEqual(steps.Shapes().run(self.ctx)['folders'],
+                                 ['romfs-patches-2560x1080', 'romfs-patches-live-2560x1080', 'romfs-patches-3440x1440',
+                                  'romfs-patches-live-3440x1440'])
 
 
 class PrepareFoldersTest(unittest.TestCase):

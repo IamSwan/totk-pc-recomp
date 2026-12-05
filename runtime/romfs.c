@@ -1080,7 +1080,7 @@ static void camera_overlay(void) {
 // <name>-<w>x<h> (overlay_init), and ready is that one's.
 #define PROMPTS_FOLDERS 6   // the two Xbox folders, the two PlayStation ones, the PC one, the live one (overlay_init)
 static struct { const char *name; int ready; char dir[64]; } prompts_folders[PROMPTS_FOLDERS];
-// prompts_wanted: the folder the settings asked for at start (the live one for every style but Nintendo's on 1.4.3);
+// prompts_wanted: the folder the settings asked for at start (the live one for every style on 1.4.3);
 // prompts_loaded: the one loaded, which is the folder of the start-time style when live was wanted but could not run
 static const char *prompts_wanted, *prompts_loaded;
 static int prompts_off;       // why prompts_wanted did not load (ROMFS_PROMPTS_*)
@@ -1157,12 +1157,13 @@ int romfs_prompts_pick(void) {
     return auto_pick;
 }
 
-// On 1.4.3 every style but Nintendo's (auto, xbox, playstation, pc) comes from the live folder, the Nintendo one from the
-// plain romfs-patches (overlay_init: no hooks, the game's own prompts).
-static int live_style(int setting) { return rt_game_version == 143 && setting != PROMPTS_NINTENDO; }
+// On 1.4.3 every value of the setting (auto, nintendo, xbox, playstation, pc) comes from the live folder, so none needs a
+// restart: nintendo is its variant 0, the game's own prompts (prompts_live.c). Without a usable live folder (overlay_init)
+// nintendo loads the plain romfs-patches and the others their own folders.
+static int live_style(void) { return rt_game_version == 143; }
 
 const char *romfs_prompts_want(void) {
-    if (live_style(prompts_setting())) return input_prompts_folder(PROMPTS_LIVE, 0);
+    if (live_style()) return input_prompts_folder(PROMPTS_LIVE, 0);
     return input_prompts_folder(romfs_prompts_pick(), cfg_value("TOTK_PAD_LAYOUT"));
 }
 
@@ -1260,13 +1261,14 @@ static void overlay_init(void) {
     // (input_prompts_folder): the same patches with Xbox or PlayStation button icons (make_romfs_patches.py
     // --prompts); prompts = pc takes romfs-patches-pc whatever the pad layout. prompts = auto is one of those four
     // for the controller connected now (romfs_prompts_pick; input.c only looks at SDL's gamepads for it, input starts
-    // later on the thread that polls it). On 1.4.3 all four (auto, xbox, playstation, pc) take romfs-patches-live
-    // instead, one folder with every style, when it and its side file are there (prompts_live.c prompts_live_prepare):
-    // prompts_live.c shows the variant the setting calls for (the style of the input in use under auto, its own
-    // otherwise) and starts with this pick's style; prompts = nintendo keeps the plain romfs-patches and the game's own
-    // prompts. Without a usable live folder each takes its own folder as on the other game versions. The game
+    // later on the thread that polls it). On 1.4.3 all five values (auto, nintendo, xbox, playstation, pc) take
+    // romfs-patches-live instead, one folder with every style, when it and its side file are there (prompts_live.c
+    // prompts_live_prepare): prompts_live.c shows the variant the setting calls for (the style of the input in use
+    // under auto, its own otherwise, the game's own variant 0 for nintendo) and starts with this pick's style. Without
+    // a usable live folder each takes its own folder as on the other game versions (nintendo: the plain romfs-patches
+    // and the game's own prompts). On the other versions the prompts folder stays until restart, as the game
     // reads the archives once at
-    // boot, so the prompts folder stays until restart even though the layout itself changes live. Each folder replaces
+    // boot, even though the layout itself changes live. Each folder replaces
     // romfs-patches as a whole. At a game resolution of another shape the prompts come from <folder>-<w>x<h>
     // (make_romfs_patches.py --prompts <style> --aspect): it carries that shape's UI layout too, so it replaces
     // romfs-patches-<w>x<h> as the folder replaces romfs-patches. Without it the Switch prompts stay with the shape's
@@ -1317,10 +1319,11 @@ static void overlay_init(void) {
     }
     const char *layout = cfg_value("TOTK_PAD_LAYOUT");
     int start = romfs_prompts_pick();   // prompts = auto: the controller connected now
-    // Every style but Nintendo's on 1.4.3 wants the live folder, which holds every style: runtime/prompts_live.c switches
-    // them while the game runs, `start` being the style shown first (a fixed setting's own, until the setting changes).
-    // When live cannot run, the setting is what it was before: the folder of `start`, loaded below after the log says why.
-    int setting = prompts_setting(), live_try = live_style(setting);
+    // Every style on 1.4.3 wants the live folder, which holds every style (Nintendo's is the game's own, variant 0):
+    // runtime/prompts_live.c switches them while the game runs, `start` being the style shown first (a fixed setting's
+    // own, until the setting changes). When live cannot run, the setting is what it was before: the folder of `start`
+    // (none for Nintendo: the plain romfs-patches), loaded below after the log says why.
+    int setting = prompts_setting(), live_try = live_style();
     int pick = live_try ? PROMPTS_LIVE : start;
     const char *style = prompts_style_name(pick);
     prompts_wanted = input_prompts_folder(pick, layout);
@@ -1381,7 +1384,8 @@ static void overlay_init(void) {
     if (live_try && !prompts_loaded) {
         // live is off: the start-time behaviour, the folder of the style the controller at start picked
         rt_log("prompts: %s: live off: %s, %s", setting_name(setting), live_why,
-               setting == PROMPTS_AUTO ? "start-time prompts" : "the style's own folder");
+               setting == PROMPTS_AUTO ? "start-time prompts"
+               : start == PROMPTS_NINTENDO ? "the game's own prompts" : "the style's own folder");
         const char *folder = input_prompts_folder(start, layout), *dir = folder;
         for (int i = 0; i < PROMPTS_FOLDERS; i++)
             if (folder && !strcmp(prompts_folders[i].name, folder)) dir = prompts_folders[i].dir;

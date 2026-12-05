@@ -91,14 +91,14 @@ loads the saves 1.4.3 wrote.
    `totk.exe --prepare-shaders`) in the install folder, then fold the shader cache's loose files (four per shader, about
    117,000) into `shader-cache/shader-cache.pack` (`tools/pack_shader_cache.py`). totk.exe reads the pack first and
    writes the translations it makes in play as loose files; running the tool again with the game closed folds those in.
-   On game 1.4.3 `romfs-patches` is written alone: every prompts style but Nintendo's comes from the live folder below.
+   On game 1.4.3 `romfs-patches` is written alone: every prompts style, Nintendo's too (its variant 0), comes from the live folder below.
    On 1.2.1 and 1.1.0 the patches are written five times: `romfs-patches`, `romfs-patches-xbox` and
    `romfs-patches-xbox-label` (`--prompts`: Xbox button prompts for `prompts = xbox`, the first for
    `pad_layout = nintendo`, the second for `xbox` and `auto`), `romfs-patches-playstation` and
    `romfs-patches-playstation-xbox` (PlayStation prompts for `prompts = playstation`, the same split). The prompt
    folders are optional: when one cannot be made, the setup warns and finishes.
    **PC and live prompts** (step `pc_prompts`): on game 1.4.3 `romfs-patches-live`, the one folder with every style that
-   `prompts = auto`, `xbox`, `playstation` and `pc` show while the game runs and switch live in the menu
+   `prompts = auto`, `nintendo`, `xbox`, `playstation` and `pc` show while the game runs and switch live in the menu
    (`--prompts live`, 45 MiB at 16:9); on 1.2.1 and 1.1.0 `romfs-patches-pc`, the keyboard and mouse prompts for
    `prompts = pc` (`--prompts pc`). Both are drawn from the `bind_` lines of `totk.ini` (`--binds`). Its key holds those
    lines, so a setup run after a change of the bindings draws only these again. Optional like the Xbox prompts. The
@@ -118,8 +118,8 @@ loads the saves 1.4.3 wrote.
    variants it was building ([building.md](building.md), step 6), and the setup finishes with a warning that names how
    many were left out.
 8. **Shapes**: the UI laid out for each screen shape this player needs, `romfs-patches-<w>x<h>`
-   (`--aspect`), and with Xbox, PlayStation or PC prompts, or `prompts = auto` (on 1.4.3 all of these are the style
-   `live`), in `totk.ini` that
+   (`--aspect`), and with Xbox, PlayStation or PC prompts, or `prompts = auto` (on 1.4.3 every value, `nintendo`
+   included, is the style `live`), in `totk.ini` that
    layout with those prompts too, `romfs-patches-<style>-<w>x<h>` (`--prompts <style> --aspect --reuse
    romfs-patches-<style>`, which hard-links every file but the UI archive; for `pc` and `live` with the same `--binds` as
    the PC prompts step, whose key the step follows). The shapes are those of every connected display (Windows: `EnumDisplayDevices`; Linux:

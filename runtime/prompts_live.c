@@ -9,8 +9,8 @@
 //
 // Which variant shows: prompts = auto follows the input in use (input_prompts_active, the rule of prompts_switch.h);
 // prompts = xbox, playstation and pc pin theirs, for the pad layout in effect (prompts_live_variant_for), so a change of
-// the setting or of pad_layout in the menu shows at once. prompts = nintendo loads no live folder (romfs.c overlay_init);
-// set to it while live runs, the game's own variant 0 shows at once.
+// the setting or of pad_layout in the menu shows at once. prompts = nintendo pins variant 0, the game's own glyphs,
+// images and diamond: on 1.4.3 it loads the live folder too (romfs.c overlay_init), so no value needs a restart.
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -203,7 +203,7 @@ static int rewrite_all(int v) {
 }
 
 // ---- start and the switch
-// Every prompts setting but nintendo on 1.4.3 asks for the live folder (romfs.c overlay_init), which calls this before
+// Every prompts setting on 1.4.3 asks for the live folder (romfs.c overlay_init), which calls this before
 // loading it. The side file is read and parsed here and kept for init.
 // Reads and parses the side file at path into out. The buffer (out points into it; free it) or NULL with the reason in
 // err: the file is missing, too large, unreadable or damaged.
@@ -288,13 +288,17 @@ void prompts_live_force(int v) {
 
 static void switch_to(int v, const char *reason) {
     uint64_t t0 = plat_now_ns();
+    // The first switch to the game's own variant 0 (prompts = nintendo, or auto with a Nintendo-style input) has nothing
+    // to change: the glyphs in the cache are the game's already.
+    int plain = __atomic_load_n(&pl_variant, __ATOMIC_RELAXED) < 0 && v == 0;
     __atomic_store_n(&pl_variant, v, __ATOMIC_RELEASE);   // new requests first; the images and the cache follow
     prompts_diamond_want(v);                              // the diamond's panes: at the layout's next calculation
     int n = rewrite_all(v);
-    reset_wanted = !reset_request();
-    reset_phase = 0;
+    if (plain) reset_wanted = 0, reset_phase = 3;
+    else reset_wanted = !reset_request(), reset_phase = 0;
     rt_log("prompts: live: %s (%s); %d guide images written, font cache reset %s, %.2f ms", prompts_live_variant_name(v),
-           reason, n, reset_wanted ? "waits for the font manager" : "requested", (double)(plat_now_ns() - t0) / 1e6);
+           reason, n, plain ? "not needed" : reset_wanted ? "waits for the font manager" : "requested",
+           (double)(plat_now_ns() - t0) / 1e6);
 }
 
 void prompts_live_poll(void) {
@@ -314,8 +318,8 @@ void prompts_live_poll(void) {
         }
         setting = picked;
         style = input_prompts_active(), nin = input_pad_layout_in_effect() == PAD_LAYOUT_NINTENDO;
-        want = prompts_live_variant_for(setting, style, nin);
-        if (want < 0) want = 0;   // prompts = nintendo while live runs: the game's own, variant 0, at once
+        want = prompts_live_variant_for(setting, style, nin);   // prompts = nintendo: variant 0, the game's own
+        if (want < 0) want = 0;
     }
     if (want != __atomic_load_n(&pl_variant, __ATOMIC_RELAXED)) {
         char reason[96] = "forced";

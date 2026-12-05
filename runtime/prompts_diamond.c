@@ -580,7 +580,13 @@ done:
     if (stats_on) note_stats(t0, ours);
 }
 
-void prompts_diamond_want(int variant) { __atomic_store_n(&want, variant, __ATOMIC_RELEASE); }
+// The hook (a check of every hooked function's entry) starts at the first variant but 0 and stays on: while the game's own
+// prompts show nothing is changed, and the diamond is snapshotted at the layout's next calculation after it starts.
+void prompts_diamond_want(int variant) {
+    __atomic_store_n(&want, variant, __ATOMIC_RELEASE);
+    if (variant > 0 && __atomic_load_n(&on, __ATOMIC_ACQUIRE))
+        __atomic_fetch_or(&g_fnprof, FNPROF_DIAMOND, __ATOMIC_SEQ_CST);
+}
 
 void prompts_diamond_start(const PromptsLiveFile *f) {
     if (!f->has_diamond) {
@@ -592,6 +598,5 @@ void prompts_diamond_start(const PromptsLiveFile *f) {
     const char *s = getenv("TOTK_PROMPTS_DIAMOND_STATS");
     stats_on = s && *s && strcmp(s, "0");
     __atomic_store_n(&on, 1, __ATOMIC_RELEASE);
-    __atomic_fetch_or(&g_fnprof, FNPROF_DIAMOND, __ATOMIC_SEQ_CST);
-    rt_log("prompts: diamond: on, hooking nn::ui2d::Layout::Calculate");
+    rt_log("prompts: diamond: on, hooking nn::ui2d::Layout::Calculate from the first variant but nintendo's");
 }

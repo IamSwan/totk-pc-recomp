@@ -185,7 +185,7 @@ def ini_value(text, name):
 # version before 1.4.3 (steps.Prepare): the Xbox and PlayStation ones, for the Nintendo pad layout and for xbox and auto
 PAD_PROMPTS = ('xbox', 'xbox-label', 'playstation', 'playstation-xbox')
 # Every prompts folder suffix: the pad ones, the keyboard and mouse one and the live one, which holds every style at once
-# (make_romfs_patches.py --prompts live; on 1.4.3 prompts = auto, xbox, playstation and pc load it, and the setup writes
+# (make_romfs_patches.py --prompts live; on 1.4.3 every prompts value, nintendo included, loads it, and the setup writes
 # it in place of the pad ones and the keyboard and mouse one). The keyboard and mouse one and the live one are the
 # steps.PcPrompts step's: their keys and icons follow totk.ini's bind_ lines.
 PROMPTS_STYLES = PAD_PROMPTS + ('pc', 'live')
@@ -197,20 +197,22 @@ def prompts_style(text, live=False):
     'playstation-xbox' (any other), or None for the game's own prompts, the default without a totk.ini. prompts = auto
     is None too where live is false (another game version): its style depends on the controller connected at start, so
     the setup writes the 16:9 folders of every style (steps.Prepare, PcPrompts) and the game makes the shaped one of the
-    style it picks (romfs.c romfs_folders_prepare). When live is true (game 1.4.3) it is 'live', as is every style but
-    Nintendo's: the game loads the one folder with every style (romfs.c overlay_init). Where it cannot (a damaged
-    folder) it makes the shaped folder of the style itself in the background."""
+    style it picks (romfs.c romfs_folders_prepare). When live is true (game 1.4.3) it is 'live' for every value,
+    Nintendo's too (its variant 0 is the game's own prompts): the game loads the one folder with every style (romfs.c
+    overlay_init). Where it cannot (a damaged folder) it makes the shaped folder of the style itself in the background."""
+    if live:
+        return 'live'
     p, layout = (ini_value(text, 'prompts') or '').lower(), (ini_value(text, 'pad_layout') or '').lower()
     if p == 'auto':
-        return 'live' if live else None
+        return None
     if p == 'pc':
-        return 'live' if live else 'pc'
+        return 'pc'
     nintendo = layout in ('nintendo', 'xbox_prompts')
     if p in ('playstation', 'ps'):
-        return 'live' if live else 'playstation' if nintendo else 'playstation-xbox'
+        return 'playstation' if nintendo else 'playstation-xbox'
     if not (p == 'xbox' if p else layout == 'xbox_prompts'):
         return None
-    return 'live' if live else 'xbox' if nintendo else 'xbox-label'
+    return 'xbox' if nintendo else 'xbox-label'
 
 
 def wanted(dest, screens=None, live=False):

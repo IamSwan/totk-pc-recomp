@@ -43,7 +43,7 @@ def main():
         subprocess.run(command, check=True)
         subprocess.run([str(exe)], check=True, timeout=30)
         # the display's shape with every prompts value, through the production cfg.c: with no shaped prompts folder, the
-        # live one (serves xbox, playstation and pc on 1.4.3 only) and the Xbox ones of an older setup
+        # live one (serves every style on 1.4.3 only) and the Xbox ones of an older setup
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith('TOTK_')}
         for version, cases in (('143', ('none', 'live', 'xbox')), ('121', ('none', 'live'))):
             shape_exe = folder / (f'shape{version}.exe' if os.name == 'nt' else f'shape{version}')

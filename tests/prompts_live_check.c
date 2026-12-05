@@ -231,12 +231,12 @@ int main(int argc, char **argv) {
     CHECK(prompts_live_variant(2, 1) == 3 && prompts_live_variant(2, 0) == 4, "playstation");
     CHECK(prompts_live_variant(3, 1) == 5 && prompts_live_variant(3, 0) == 5 && prompts_live_variant(4, 0) == -1, "pc, other");
     // the setting to variant (prompts_live_poll): a fixed style pins its variant by the pad layout in effect, whatever input
-    // is in use (the second argument); auto follows that input; nintendo changes nothing (-1)
+    // is in use (the second argument); auto follows that input; nintendo pins 0, the game's own
     for (int active = 0; active <= 3; active++) {
         CHECK(prompts_live_variant_for(1, active, 1) == 1 && prompts_live_variant_for(1, active, 0) == 2, "xbox pinned");
         CHECK(prompts_live_variant_for(2, active, 1) == 3 && prompts_live_variant_for(2, active, 0) == 4, "playstation pinned");
         CHECK(prompts_live_variant_for(3, active, 1) == 5 && prompts_live_variant_for(3, active, 0) == 5, "pc pinned");
-        CHECK(prompts_live_variant_for(0, active, 1) == -1 && prompts_live_variant_for(0, active, 0) == -1, "nintendo");
+        CHECK(prompts_live_variant_for(0, active, 1) == 0 && prompts_live_variant_for(0, active, 0) == 0, "nintendo");
         CHECK(prompts_live_variant_for(4, active, 1) == prompts_live_variant(active, 1) &&
                   prompts_live_variant_for(4, active, 0) == prompts_live_variant(active, 0), "auto follows the input");
     }
@@ -277,10 +277,14 @@ int main(int argc, char **argv) {
         prompts_switch_pad(&s, PROMPTS_XBOX, &idle, u + 20 * ms);
         CHECK(prompts_switch_pad(&s, PROMPTS_XBOX, &press, u + 700 * ms) == 1 && prompts_live_variant(s.style, 1) == 1 &&
                   prompts_live_variant(s.style, 0) == 2, "an xbox pad press");
-        // the settings menu open: nothing counts
-        prompts_switch_block(&s, 1);
+        // the settings menu open blocks nothing (input.c blocks the switch for a text entry only): a key counts, with the
+        // dwell as ever; a text entry open: nothing counts
         keys[KEY_E] = 1;
-        CHECK(prompts_switch_keys(&s, keys, u + 2000 * ms) == 0 && s.style == PROMPTS_XBOX, "a key under the menu");
+        CHECK(prompts_switch_keys(&s, keys, u + 2000 * ms) == 1 && s.style == PROMPTS_PC, "a key under the menu");
+        prompts_switch_pad(&s, PROMPTS_XBOX, &idle, u + 2100 * ms);
+        prompts_switch_block(&s, 1);
+        CHECK(prompts_switch_pad(&s, PROMPTS_XBOX, &press, u + 4000 * ms) == 0 && s.style == PROMPTS_PC,
+              "a press under a text entry");
     }
 
     printf("prompts_live: %s (%d failures)\n", failures ? "FAILED" : "passed", failures);

@@ -68,12 +68,11 @@ int romfs_patches_loaded(void);                            // a romfs-patches ma
 enum { ROMFS_PROMPTS_OK, ROMFS_PROMPTS_MISSING, ROMFS_PROMPTS_FAILED, ROMFS_PROMPTS_SHAPE, ROMFS_PROMPTS_MODS,
        ROMFS_PROMPTS_PATCHES, ROMFS_PROMPTS_LIVE };
 const char *romfs_prompts(void);
-// The path of the loaded romfs-patches-live[-<w>x<h>] folder, NULL when another folder or none loaded: prompts = auto, xbox,
-// playstation or pc on
+// The path of the loaded romfs-patches-live[-<w>x<h>] folder, NULL when another folder or none loaded: any prompts value on
 // 1.4.3 with that folder and what goes with it, whose button prompts then switch while the game runs (runtime/prompts_live.c).
 const char *romfs_prompts_live_dir(void);
 // The folder the settings in effect ask for now, which the menu compares with romfs_prompts and has made in the
-// background: romfs-patches-live for every prompts value but nintendo on 1.4.3, else input_prompts_folder of
+// background: romfs-patches-live for every prompts value on 1.4.3, else input_prompts_folder of
 // romfs_prompts_pick; NULL for the game's own prompts.
 const char *romfs_prompts_want(void);
 // The prompts (PROMPTS_*, input_map.h) the settings in effect select, never PROMPTS_AUTO: for prompts = auto, the style

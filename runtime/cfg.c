@@ -739,7 +739,7 @@ static const CfgMeta metas[] = {
     {"ADAPTIVE_TRIGGERS", "1", "0|1", LIVE},   // input.c triggers_update: a DualSense's right trigger as a bowstring
     {"PAD_LAYOUT", "auto", "auto|nintendo|xbox", LIVE},
     {"PAD_BACKGROUND", "auto", "auto|0|1", RESTART},   // input.c start: SDL's background joystick events (#971, #1462)
-    {"PROMPTS", "nintendo", "auto|nintendo|xbox|playstation|pc", RESTART},
+    {"PROMPTS", "nintendo", "auto|nintendo|xbox|playstation|pc", LIVE},
     {"STICK_DEADZONE", "8", "0..50", LIVE},
     {"STICK_SENS", "1", "0.1..3", RESTART},
     {"LSTICK_DEADZONE", "", "0..50", LIVE},
@@ -1073,14 +1073,16 @@ static int screen_has_prompts(const char *folder) {
 }
 
 // Whether the prompts in effect have their folder at screen_res: the folder input_map.c input_prompts_pick and
-// input_prompts_folder pick at start; on 1.4.3 the live one counts for xbox, playstation and pc too (romfs.c
+// input_prompts_folder pick at start; on 1.4.3 the live one counts for nintendo, xbox, playstation and pc too (romfs.c
 // overlay_init; an install of an older setup has only the folders of the single styles, which serve as before).
 // prompts = auto does not know its folder yet (on 1.4.3 the live one, whose shaped folders the setup writes only for the
 // displays it saw, else the one of the style the controller connected at start picks, romfs.c romfs_prompts_pick) and
 // setup writes no shaped folder for the other displays: it keeps the display's shape like an explicit output_res, and
 // the folder it needs is made in the background (romfs_folders_prepare) while that start shows the Switch prompts at
 // the shape (ROMFS_PROMPTS_SHAPE). Giving the shape up when no folder is there would leave a player whose controller
-// resolves to Nintendo, which needs none, at 1920x1080 for good.
+// resolves to Nintendo, which needs none, at 1920x1080 for good. prompts = nintendo has no folder of its own
+// (input_prompts_folder), so it keeps the shape the same way on every version: on 1.4.3 its live folder at that shape
+// is made in the background too (romfs_prompts_want), and that start shows the shape's layout with the game's own prompts.
 static int shape_keeps_prompts(void) {
     const char *layout = raw_get(PREFIX "PAD_LAYOUT");
     int pick = input_prompts_pick(raw_get(PREFIX "PROMPTS"), layout);

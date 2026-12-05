@@ -1,11 +1,11 @@
-// Live button prompts (game 1.4.3, prompts = auto, xbox, playstation or pc): the game's button glyphs and the button
+// Live button prompts (game 1.4.3, every prompts value): the game's button glyphs and the button
 // guide's images switch between six prompt variants while it runs: prompts = auto follows the input the player uses
 // (runtime/input.c input_prompts_active), the other values pin their variant for the pad layout in effect
 // (prompts_live_file.h prompts_live_variant_for). The overlay folder romfs-patches-live[-<w>x<h>] holds every variant's
 // glyphs (button font, U+F000 + 0x40 * variant + (code - U+E040)) and prompts-live.bin the guide's images
 // (prompts_live_file.h); this module sends the glyph requests to the variant's block, rewrites the images in guest
 // memory and makes the game's font manager drop its glyph cache. On when romfs.c overlay_init loaded the live folder
-// (the setting is not nintendo and the folder, its side file and the game's glyph calls are all there); off otherwise
+// (the folder, its side file and the game's glyph calls are all there; prompts = nintendo shows variant 0, the game's own); off otherwise
 // (one branch per call).
 #pragma once
 #include <stddef.h>

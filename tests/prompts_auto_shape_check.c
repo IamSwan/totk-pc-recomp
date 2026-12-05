@@ -1,7 +1,7 @@
 // prompts = auto on a display of another shape, through the production cfg.c (shape_keeps_prompts) with a fake 3440x1440
 // display: output_res keeps the display's shape for auto and for the prompts that need no folder, and gives it up for a
 // style whose folder is missing at that shape. argv[1] says which shaped folders exist: none, live (the live one: it
-// serves xbox, playstation and pc on game 1.4.3 only) or xbox (the Xbox ones alone, an install of an older setup).
+// serves every style on game 1.4.3 only) or xbox (the Xbox ones alone, an install of an older setup).
 // The game version is TEST_GAME_VERSION (default 143). Needs no game files.
 #include <stdarg.h>
 #include <stdio.h>
@@ -69,7 +69,7 @@ int main(int argc, char **argv) {
     CHECK(!strcmp(kept, "2560x1080") || !strcmp(kept, "3440x1440"));
     // the same display, the other prompts values
     CHECK(output_res_with("AUTO") && !strcmp(output_res_with("AUTO"), kept));
-    CHECK(output_res_with("nintendo") && !strcmp(output_res_with("nintendo"), kept));   // the game's own prompts need none
+    CHECK(output_res_with("nintendo") && !strcmp(output_res_with("nintendo"), kept));   // nintendo has no folder of its own: even on 1.4.3, whose live folder it needs at that shape too, it keeps the shape and the game makes that folder in the background
     CHECK(output_res_with(NULL) && !strcmp(output_res_with(NULL), kept));
     // an explicit style whose folder is missing at that shape gives it up; the live folder is the one 1.4.3 loads for them
     int live = !strcmp(shaped, "live") && rt_game_version == 143, xbox = !strcmp(shaped, "xbox");

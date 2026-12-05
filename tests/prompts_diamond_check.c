@@ -305,19 +305,20 @@ int main(void) {
     CHECK(same_image(&t, &orig) && !g_fnprof, "a version 1 file leaves the diamond alone and the hook off");
     PromptsLiveFile v2 = file_with(2);
     prompts_diamond_start(&v2);
-    CHECK(g_fnprof == FNPROF_DIAMOND, "the hook is on after the start (%d)", g_fnprof);
+    CHECK(!g_fnprof, "the hook stays off after the start (%d): the game's own prompts need none", g_fnprof);
     prompts_diamond_want(-1);
     calc(&t);
     prompts_diamond_fn_hit(MOD_MAIN_BASE + 0x585bd0, addr(t.layout->b));
     CHECK(same_image(&t, &orig), "no variant yet, and another function: nothing");
 
-    // variant 0, the game's own: not a byte touched, also at the first sight of the layout
+    // variant 0, the game's own: not a byte touched, also at the first sight of the layout, and the hook stays off
     prompts_diamond_want(0);
     calc(&t);
-    CHECK(same_image(&t, &orig) && !thaws, "variant 0 writes nothing");
+    CHECK(same_image(&t, &orig) && !thaws && !g_fnprof, "variant 0 writes nothing and starts no hook (%d)", g_fnprof);
 
-    // xbox (variant 1): the letters trade places, the shape stays
+    // xbox (variant 1): the hook starts, the layout is first seen at its next calculation, the letters trade places
     prompts_diamond_want(1);
+    CHECK(g_fnprof == FNPROF_DIAMOND, "the first variant but 0 starts the hook (%d)", g_fnprof);
     calc(&t);
     CHECK(letter(&t, "T_A_01") == 'B' && letter(&t, "T_B_00") == 'A' && letter(&t, "T_X_01") == 'Y' && letter(&t, "T_Y_00") == 'X' &&
               letter(&t, "T_B_03") == 'A' && letter(&t, "T_X_03") == 'Y' && letter(&t, "T_A_02") == 'B' && letter(&t, "T_Y_02") == 'X',
@@ -337,6 +338,7 @@ int main(void) {
     // the game's own values come back with variant 0, byte for byte (the dirty flags are the game's to clear)
     prompts_diamond_want(0);
     calc(&t);
+    CHECK(g_fnprof == FNPROF_DIAMOND, "the hook stays on after a variant but 0 (%d)", g_fnprof);
     {
         Image now;
         image(&t, &now);

@@ -349,8 +349,8 @@ def game_version(ctx):
 
 
 def live_prompts(ctx):
-    """Whether this install's game loads the live prompts folder (romfs-patches-live: prompts = auto, xbox, playstation
-    and pc, runtime/romfs.c overlay_init) in place of one folder per style: game 1.4.3."""
+    """Whether this install's game loads the live prompts folder (romfs-patches-live: every prompts value, nintendo
+    included, runtime/romfs.c overlay_init) in place of one folder per style: game 1.4.3."""
     return game_version(ctx) == '1.4.3'
 
 
@@ -1702,8 +1702,8 @@ def pc_binds(dest):
 
 
 class PcPrompts(Step):
-    """On game 1.4.3 romfs-patches-live (16:9), the one folder with every style that prompts = auto, xbox, playstation
-    and pc show while the game runs (runtime/prompts_live.c): the keyboard and mouse prompts drawn as the keys and mouse
+    """On game 1.4.3 romfs-patches-live (16:9), the one folder with every style that every prompts value (nintendo's
+    variant 0 too) shows while the game runs (runtime/prompts_live.c): the keyboard and mouse prompts drawn as the keys and mouse
     buttons of totk.ini's bind_ lines (make_romfs_patches.py --prompts live, --binds), the keyboard defaults without
     them. On the other game versions romfs-patches-pc (--prompts pc, the same bind_ lines), the pad styles being
     steps.Prepare's. Its own step, keyed by those lines, so running the setup again after a change of the bindings draws
@@ -1793,7 +1793,7 @@ def shape_hud(size, hud):
 
 class Shapes(Step):
     """romfs-patches-<w>x<h> (the UI laid out for a shape, make_romfs_patches.py --aspect) and, with Xbox, PlayStation or
-    PC prompts, or prompts = auto (every style but Nintendo's on 1.4.3: the live folder), in totk.ini,
+    PC prompts, or prompts = auto (every style on 1.4.3, Nintendo's too: the live folder), in totk.ini,
     romfs-patches-<style>-<w>x<h> (that layout with those prompts), for the shapes this player needs:
     those of the connected displays and of the totk.ini output_res, one folder per shape (installer/screens.py; the
     game maps its resolution to the folder in runtime/romfs.c overlay_init). A setup before this step wrote all 15

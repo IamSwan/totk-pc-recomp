@@ -334,7 +334,7 @@ void res_fn_hit(uint64_t addr, uint64_t x0);               // main.c fnprof_hit:
 // each user sets and clears its own bit with __atomic_fetch_or / __atomic_fetch_and, and the hook costs one branch
 // while all are clear.
 enum { FNPROF_RESOLUTION = 1,   // resolution.c: until the game sets its render size
-       FNPROF_DIAMOND = 2 };    // prompts_diamond.c: while the live prompts run with the diamond's data
+       FNPROF_DIAMOND = 2 };    // prompts_diamond.c: from the first live variant but the game's own
 void res_present(Cpu *c);                                  // nvnQueuePresentTexture: applies a pending scene size
 void res_sizes(unsigned out[2], unsigned scene[2]);      // the output and scene sizes in effect (the game's own
                                                            // until res_init switched the sets on)

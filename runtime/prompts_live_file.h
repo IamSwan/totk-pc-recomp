@@ -59,9 +59,8 @@ static inline uint32_t prompts_live_remap(uint32_t code, int v) {
 int prompts_live_variant(int style, int nintendo_layout);
 
 // The variant the prompts setting calls for (PROMPTS_NINTENDO 0 .. PROMPTS_PC 3, PROMPTS_AUTO 4): prompts = auto follows
-// `active`, the style the input in use calls for (input_prompts_active); xbox, playstation and pc pin theirs, by the pad
-// layout in effect as above. -1 for prompts = nintendo: the folder loaded then is the plain romfs-patches, and for a live
-// folder loaded under another setting the caller (prompts_live.c poll) shows variant 0, the game's own, at once.
+// `active`, the style the input in use calls for (input_prompts_active); nintendo pins variant 0, the game's own
+// prompts; xbox, playstation and pc pin theirs, by the pad layout in effect as above. -1 for another setting.
 int prompts_live_variant_for(int setting, int active, int nintendo_layout);
 
 // The variants' names (the order of the file): nintendo, xbox, xbox-label, playstation, playstation-xbox, pc.

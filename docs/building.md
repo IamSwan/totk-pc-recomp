@@ -132,6 +132,11 @@ of them.
    ([controls.md](controls.md), "Xbox and PlayStation button prompts"), which `build_game.py` copies next to `totk.exe`
    like `romfs-patches`. `--prompts pc` writes `romfs-patches-pc`, the keyboard and mouse prompts
    ([controls.md](controls.md), "PC button prompts").
+   On game 1.4.3 run `make_romfs_patches.py --version v143 --prompts live` instead: it writes `romfs-patches-live`
+   (with `prompts-live.bin`), the one folder every `prompts` value loads there, `nintendo` included (its variant 0 is
+   the game's own prompts), and the per-style folders above are only the fallback. Without it `prompts = nintendo` shows
+   the game's own prompts with the live switching off, and each other value loads its own per-style folder if you made
+   it (the log says `prompts: <value>: live off: ...`).
    `--aspect <w>x<h>` writes the UI laid out for a game resolution of another shape; with `--hud 16:9` or `--hud 21:9`
    (a screen wider than that) the HUD stays within the middle 16:9 or 21:9 instead of the screen's corners. The default
    `--out` then is `build\<ver>\romfs-patches-<w>x<h>-hud16x9` (`-hud21x9`), which the game loads for `hud_width = 16:9`
@@ -263,8 +268,8 @@ malformed `prompts-live.bin` files (format versions 1 and 2, the diamond's recor
 `tools/prompts_live.py` writes from synthetic data, whose counts, sizes, hashes and diamond records must come back
 the same, and runs the path from the
 start-time style and the inputs used (the rule of `runtime/prompts_switch.h`) to the variant shown, without game files.
-The live prompts themselves (on or off at start, the menu note) run on `totk.exe` with `TOTK_PROMPTS=auto`, `xbox`,
-`playstation` or `pc` on game 1.4.3 (the last three pin their variant by `TOTK_PAD_LAYOUT`, which `prompts_live_variant_for`
+The live prompts themselves (on or off at start, the menu note) run on `totk.exe` with `TOTK_PROMPTS=auto`, `nintendo`, `xbox`,
+`playstation` or `pc` on game 1.4.3 (all but `auto` pin their variant by `TOTK_PAD_LAYOUT`, which `prompts_live_variant_for`
 of `runtime/prompts_live_file.c` maps and `tests/prompts_live_check.py` checks), `TOTK_INPUT=none` and
 `TOTK_PROMPTS_LIVE_FORCE=<0-5>` or the input script's `PROMPTS <style>` line; the log's
 `prompts: live on (prompts = <value>), start-time style ...` or `prompts: <value>: live off: <why>, ...` says which way it
