@@ -248,6 +248,9 @@ pre-port layout generator; all game-derived temporary data stays under `build/`.
 to check canonical aliases, capped/full fallback, prompt arguments, the missing 16:9 prompts and generation
 deduplication without game files. `tests/romfs_prompts_test.py` checks that two `--background` runs for one folder
 publish it once and that a folder with a manifest is kept.
+`python tests/prompts_auto_check.py --cc <clang>` compiles `prompts = auto`'s controller-kind-to-prompts mapping
+(`runtime/input_map.c`) and the SDL gamepad-type-to-kind function of `runtime/input.c` against SDL's header, without
+game files or a controller.
 A change to the loading window (`runtime/loadwin.c`, `runtime/loadwin_win.c`) passes
 `python tests\loadwin_pace.py`, which runs its estimate and its hearts through every pair of emulated starts (warm, cold
 file cache, pipelines compiled anew, a slow guest start, a slow machine) and fails when the hearts go back, stand still
