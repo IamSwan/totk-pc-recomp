@@ -250,6 +250,9 @@ deduplication without game files. `tests/romfs_prompts_test.py` checks that two 
 publish it once and that a folder with a manifest is kept.
 A change to the generic gamepad mapping (`runtime/pad_generic.c`) passes `python tests\pad_generic_check.py --cc <clang>`,
 which compiles it alone and compares the mapping text for pad shapes and trigger resting values (no SDL, no controller).
+`python tests/prompts_auto_check.py --cc <clang>` compiles `prompts = auto`'s controller-kind-to-prompts mapping
+(`runtime/input_map.c`) and the SDL gamepad-type-to-kind function of `runtime/input.c` against SDL's header, without
+game files or a controller.
 A change to the loading window (`runtime/loadwin.c`, `runtime/loadwin_win.c`) passes
 `python tests\loadwin_pace.py`, which runs its estimate and its hearts through every pair of emulated starts (warm, cold
 file cache, pipelines compiled anew, a slow guest start, a slow machine) and fails when the hearts go back, stand still
