@@ -298,6 +298,18 @@ With `gameplay_tweaks_enabled = 1` (`TOTK_GAMEPLAY_TWEAKS_ENABLED=1`, live; off 
 
 All sub-toggles default to 1 and sensitivities to 1 (range 0.25 to 4.0), so enabling `gameplay_tweaks_enabled` activates the full suite immediately while allowing individual features to be toggled or tuned.
 
+## DualSense adaptive triggers
+
+While Link has the bow in hand, the right trigger (R2, the Switch's ZR) of a DualSense or DualSense Edge pushes back like a bowstring and gives way about half way down, where ZR counts as pressed, so the draw starts as the string lets go. It goes back to a plain trigger when the bow is put away, while the game's settings menu is open, when the controller is replaced and when the game ends. The left trigger and every other controller are not touched.
+
+- `TOTK_ADAPTIVE_TRIGGERS` (`adaptive_triggers`, the *Adaptive triggers (DualSense)* row on the Controls tab, default 1, live) turns it off with 0.
+- It acts on the controller's right trigger (R2) whatever `bind_zr` is set to: moving ZR to another button leaves the stiff R2 in place while the bow is in hand.
+- Only game 1.4.3: the bow is read from the player state that `mouse_mode = direct` uses (`runtime/mouse_direct.c`), which is not known for 1.2.1 and 1.1.0, so the trigger stays plain there.
+- The controller has to reach the game as a DualSense: over USB, or over Bluetooth unless the `SDL_JOYSTICK_ENHANCED_REPORTS` hint is set to `0`, with SDL's HIDAPI driver (its default). Under Steam Input SDL sees Steam's virtual pad and refuses the effect; behind a bridge such as DS4Windows the effect goes to its virtual pad, which does not pass it on (untested). After the first refusal the game stops trying on that controller.
+- While the setting is on, a DualSense that has just connected gets one plain-trigger packet, which frees a trigger a crashed run left stiff.
+- Rumble: SDL's driver emulates rumble only from packets that set its rumble bits, and the trigger packet sets none, so a rumble that is running when the trigger changes may stop on the controller (not measured). Each time the trigger changes, the game's last rumble request that has time left is therefore sent again, a moment later.
+- The log says `input: adaptive triggers: bow on` or `bow off` after each change that SDL accepted (the first twelve), and `SDL did not send the effect` when SDL refuses a packet.
+
 ## Nintendo Switch 2 controllers
 
 Windows does not present the Switch 2 Pro Controller as a gamepad SDL can open (the log says `input: no gamepad`), so it needs a bridge program that wakes it and creates a virtual gamepad. The DS4Windows fork by hbashton ([github.com/hbashton/DS4Windows](https://github.com/hbashton/DS4Windows), tested with release VIIPERRC4.5.1, a pre-release) with the output set to an emulated DualSense gives buttons, rumble, gyro and accelerometer, and reads the sticks through the controller's calibration (they rest at 0 to 2%). The game reads its virtual DualSense directly; the log then shows `input: gamepad "DualSense Wireless Controller" (rumble, gyro and accelerometer, ...)` and `input: motion sensors on`. Its release notes also list Joy-Con 2 support, which is untested here.
