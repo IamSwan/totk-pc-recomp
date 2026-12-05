@@ -72,6 +72,8 @@ TESTS = {
     'ab_summary_test':          ('.venv', None, [], ''),
     'settings_doc_check':       ('.venv', None, [], ''),
     'mouse_direct_check':       ('.venv', 'cc', ['--cc', '<cc>'], 'compiles its checks with clang'),
+    'pad_trigger_effect_check': ('.venv', 'cc', ['--cc', '<cc>'], 'compiles the DualSense trigger payload with clang'),
+    'pad_trigger_state_check':  ('.venv', 'cc', ['--cc', '<cc>'], 'compiles runtime/input.c into a harness with clang'),
     'cheats_vm_check':          ('.venv', 'cc', ['--cc', '<cc>'], 'compiles runtime/cheats.c into a harness with clang'),
     'cursor_art_check':         ('.venv', 'cc', ['--cc', '<cc>'], 'compiles the cursor with zero and pattern stack initialization'),
     'romfs_shapes_check':       ('.venv', 'cc', ['--cc', '<cc>'], 'compiles the production overlay selection helpers'),
