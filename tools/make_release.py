@@ -118,7 +118,7 @@ LLVM_SKIP_SUFFIXES = {'.idl', '.tlb'}
 # tools/ files the installer steps run (and what they import), copied from the repo.
 TOOLS_FILES = ['build_game.py', 'build_shaders.py', 'button_icons.py', 'check_content.py', 'check_isa.py', 'extract.py',
                'hostmem.py', 'make_romfs_patches.py', 'ncz.py', 'pack_shader_cache.py', 'prepare_shaders.py',
-               'romfs_index.py', 'shader_census.py', 'shader_list.py', 'ultrawide_layout.py', 'cheats.py',
+               'prompts_live.py', 'romfs_index.py', 'shader_census.py', 'shader_list.py', 'ultrawide_layout.py', 'cheats.py',
                'exefs_patches.py', 'exefs_plugins.py']
 TOOLS_DIRS = ['vendor/macnativegames', 'data']   # data/: expected hashes
 RUNTIME_SUFFIXES = {'.h', '.inc', '.ico'}   # .ico: the installer window icon
@@ -463,7 +463,6 @@ def build_sources(out, pgo):
     shutil.copy2(ROOT / 'totk.ini.example', out / 'totk.ini.example')
     shutil.copy2(ROOT / 'THIRD_PARTY_NOTICES.md', out / 'THIRD_PARTY_NOTICES.md')
     (out / 'VERSION').write_text(version() + '\n', encoding='utf-8')
-    write_recomplauncher(out)
 
 
 # RecompLauncher runs this for recomplauncher.json's "prepare": the setup without its window (installer/recomplauncher.py)
@@ -476,7 +475,10 @@ exit /b %errorlevel%
 
 def write_recomplauncher(out):
     """recomplauncher.json and the command its setup step runs, at the top of the release folder, where RecompLauncher
-    reads them (docs/installer.md, "RecompLauncher"). Neither goes into the build kit (KIT_ITEMS)."""
+    reads them (docs/installer.md, "RecompLauncher"). Neither goes into the build kit (KIT_ITEMS). Windows release
+    only: the AppImage writes its own recomplauncher.json (make_release_linux.py build_entry), and a
+    recomplauncher.cmd in the unpacked AppImage would be the program RecompLauncher picks for the setup step, which it
+    then runs under Proton instead of AppRun."""
     shutil.copy2(ROOT / 'recomplauncher.json', out / 'recomplauncher.json')
     (out / 'recomplauncher.cmd').write_text(RECOMPLAUNCHER_CMD, encoding='ascii', newline='\r\n')
 
@@ -639,6 +641,7 @@ def main():
     pgo = profiles()
     runtime_lib(out, llvm, pgo)
     build_sources(out, pgo)
+    write_recomplauncher(out)
     build_launcher(out, llvm)
     collect_licenses(out)
     check_folder(out)
