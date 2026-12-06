@@ -64,8 +64,8 @@ static const char *const known[] = {
     "BARRIER_MERGE",
     "BIND_A",
     "BIND_B",
-    "BIND_DIRTY",
     "BIND_DOWN",
+    "BIND_FAST",
     "BIND_INC",
     "BIND_L",
     "BIND_LCLICK",
@@ -133,6 +133,8 @@ static const char *const known[] = {
     "DLSS_PRESET",
     "DLSS_REACTIVE",
     "DRAWCUT",
+    "DRAWPLAN_CHECK",
+    "DRAW_MEMO",
     "DUMP",
     "DUMP_BUF",
     "DUMP_DIR",
@@ -209,15 +211,20 @@ static const char *const known[] = {
     "HIGHFPS_FIX",
     "HOST_CHECKPOINT",
     "HUD_WIDTH",
+    "INJECT_US",
+    "INJ_GUEST",
+    "INJ_REPLAY",
     "INPUT",
     "INPUT_RECORD",
     "INPUT_SCRIPT",
     "KSPIN_US",
+    "KWORK",
     "LANG",
     "LIB_PREBUILD",
     "LIB_PREBUILD_KEEP",
     "LIB_PREBUILD_THREADS",
     "LIGHTNING_FIX",
+    "LIVE_PROMPTS",
     "LOCALE",
     "LOD_GUARD",
     "LOD_STEADY",
@@ -286,6 +293,7 @@ static const char *const known[] = {
     "PERF_SLOW_MS",
     "PIPELINE_CACHE",
     "PIPE_CACHE_LOCK",
+    "PIPE_KEEP",
     "PIPE_MEMO",
     "PIPE_PREBUILD",
     "PIPE_SAVE_QUIET",
@@ -306,6 +314,7 @@ static const char *const known[] = {
     "PROFILE_FRAMES",
     "PROFILE_MAIN",
     "PROFILE_RENDER",
+    "PROG_TRIM",
     "PROMPTS",
     "PUSH_SKIP",
     "PUSH_STAGE",
@@ -317,6 +326,7 @@ static const char *const known[] = {
     "RDOC_DLL",
     "REALTIME",
     "REC_ASYNC",
+    "REC_COPY",
     "REC_END",
     "REC_SPIN_US",
     "REEXEC",
@@ -366,6 +376,9 @@ static const char *const known[] = {
     "SPEED_PROBE",
     "SPIN",
     "SPIN_HANDOFF_US",
+    "SPLIT_ALT",
+    "SPLIT_ALT_DRAWS",
+    "SPLIT_ALT_US",
     "SPLIT_DRAWS",
     "SPLIT_US",
     "STICK_DEADZONE",
@@ -392,7 +405,7 @@ static const char *const known[] = {
     "UB_OVERLAY_OUT",
     "UB_REUSE",
     "UPSCALER",
-    "USNAP_HINT",
+    "USNAP_FAST",
     "VB_USED",
     "VERT_PLUS",
     "VK_DYN_A2C",
@@ -524,6 +537,7 @@ static const struct { const char *key, *section; } sections[] = {
     {"PAD_BACKGROUND", "input"},
     {"PAD_LAYOUT", "input"},
     {"PROMPTS", "input"},
+    {"LIVE_PROMPTS", "input"},
     {"STICK_DEADZONE", "input"},
     {"LSTICK_DEADZONE", "input"},
     {"RSTICK_DEADZONE", "input"},
@@ -601,7 +615,7 @@ static const struct { const char *key, *section; } sections[] = {
     {"PIPE_MEMO", "performance"},
     {"MEMX", "performance"},
     {"BIND_INC", "performance"},
-    {"BIND_DIRTY", "performance"},
+    {"BIND_FAST", "performance"},
     {"TEX_MEMO", "performance"},
     {"VB_USED", "performance"},
     {"DESC_TEMPLATE", "performance"},
@@ -740,6 +754,7 @@ static const CfgMeta metas[] = {
     {"PAD_LAYOUT", "auto", "auto|nintendo|xbox", LIVE},
     {"PAD_BACKGROUND", "auto", "auto|0|1", RESTART},   // input.c start: SDL's background joystick events (#971, #1462)
     {"PROMPTS", "nintendo", "auto|nintendo|xbox|playstation|pc", LIVE},
+    {"LIVE_PROMPTS", "1", "0|1", RESTART},   // romfs.c romfs_live_style: 1.4.3's prompts switch while the game runs (prompts_live.c); 0 keeps the start-time prompts
     {"STICK_DEADZONE", "8", "0..50", LIVE},
     {"STICK_SENS", "1", "0.1..3", RESTART},
     {"LSTICK_DEADZONE", "", "0..50", LIVE},
@@ -839,7 +854,7 @@ static const CfgMeta metas[] = {
     {"PIPE_MEMO", "1", "0|1", RESTART},
     {"MEMX", "1", "0|1|check", RESTART},
     {"BIND_INC", "0", "0|1|check|ab", RESTART},
-    {"BIND_DIRTY", "0", "0|1|check|ab", RESTART},
+    {"BIND_FAST", "0", "0|1|check|ab", RESTART},
     {"TEX_MEMO", "1", "0|1", RESTART},
     {"VB_USED", "1", "0|1", RESTART},
     {"DESC_TEMPLATE", "1", "0|1", RESTART},
@@ -1000,7 +1015,39 @@ static int profile_of(void) {
 
 const char *cfg_device_profile(void) { return profile_of() ? "deck" : "desktop"; }
 
+// Performance switches that only make sense together are set as one group switch (docs/settings.md). The runtime
+// keeps reading each member under its own key (cfg_get("TOTK_SHADER_KEY"), rt_knob("SHADER_KEY")), and the code's
+// comments name the members by those keys; raw_get resolves a member key to its group's, so every member takes the
+// group's value and a member key set in the environment or totk.ini does nothing (the members are not in known[]). A
+// group that keeps a member's name (TOTK_USNAP_FAST, TOTK_BIND_FAST) is not listed for that member. One member reads
+// the group's value differently: bind_dirty (vk_exec_draw.c bind_inc_base) runs its own check, which is bind_inc's
+// check, only under TOTK_BIND_INC=check, where TOTK_BIND_FAST 1 and check both mean check; elsewhere TOTK_BIND_FAST=check
+// runs bind_dirty on (1), so bind_fast's and slot_desc's checks have the sparse path to compare with.
+static const struct { const char *member, *group; } GROUPS[] = {
+    {PREFIX "SHADER_KEY", PREFIX "DRAW_MEMO"},
+    {PREFIX "FB_KEY", PREFIX "DRAW_MEMO"},
+    {PREFIX "DRAWREST", PREFIX "DRAW_MEMO"},
+    {PREFIX "USNAP_HINT", PREFIX "USNAP_FAST"},
+    {PREFIX "USNAP_BINDS", PREFIX "USNAP_FAST"},
+    {PREFIX "PIPE_KEYGEN", PREFIX "PIPE_KEEP"},
+    {PREFIX "PIPE_VI", PREFIX "PIPE_KEEP"},
+    {PREFIX "PROG_OBJ", PREFIX "PROG_TRIM"},
+    {PREFIX "DRAWTRIM", PREFIX "PROG_TRIM"},
+    {PREFIX "BIND_DIRTY", PREFIX "BIND_FAST"},
+    {PREFIX "SLOT_DESC", PREFIX "BIND_FAST"},
+    {PREFIX "DESCWRITE", PREFIX "REC_COPY"},
+    {PREFIX "MAINCOPY", PREFIX "REC_COPY"},
+    {PREFIX "ENDHAND", PREFIX "REC_COPY"},
+};
+
+static const char *group_of(const char *name) {
+    for (size_t i = 0; i < sizeof GROUPS / sizeof *GROUPS; i++)
+        if (!strcasecmp(GROUPS[i].member, name)) return GROUPS[i].group;
+    return name;
+}
+
 static const char *raw_get(const char *name) {
+    if (!strncmp(name, PREFIX, PREFIX_LEN)) name = group_of(name);
     const char *e = getenv(name);
     if (e || strncmp(name, PREFIX, PREFIX_LEN)) return e;
     int n = __atomic_load_n(&n_entries, __ATOMIC_ACQUIRE);
@@ -1087,7 +1134,10 @@ static int shape_keeps_prompts(void) {
     const char *layout = raw_get(PREFIX "PAD_LAYOUT");
     int pick = input_prompts_pick(raw_get(PREFIX "PROMPTS"), layout);
     const char *folder = input_prompts_folder(pick, layout);
-    return pick == PROMPTS_AUTO || (folder && rt_game_version == 143 && screen_has_prompts("romfs-patches-live")) ||
+    const char *live_off = raw_get(PREFIX "LIVE_PROMPTS");   // live_prompts = 0: the single-style folders, as before
+    return pick == PROMPTS_AUTO ||
+           (folder && rt_game_version == 143 && !(live_off && !strcmp(live_off, "0")) &&
+            screen_has_prompts("romfs-patches-live")) ||
            screen_has_prompts(folder);
 }
 

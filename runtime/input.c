@@ -56,6 +56,7 @@ static SDL_GamepadType pad_type_for_id(SDL_JoystickID id);
 // "now:" note follows them (window keys never count, prompts_switch.h).
 static PromptsSwitch psw = {.style = PROMPTS_NINTENDO, .want = -1};
 static volatile int32_t g_prompts_style = PROMPTS_NINTENDO;
+static volatile int32_t psw_on;            // the live prompts run (input_prompts_initial): the poll feeds psw and logs its changes
 static int psw_pad_style = PROMPTS_XBOX;   // the open gamepad's style (input_prompts_for_pad), set where it is opened
 static int psw_travel_valid;               // psw_travel_seen follows the mouse while the window is in front
 static uint32_t psw_travel_seen;
@@ -80,12 +81,15 @@ static void psw_note(int changed) {
 }
 
 // The style shown before any use: the one prompts = auto picked at start (runtime/romfs.c romfs_prompts_pick), else
-// Nintendo's. PROMPTS_AUTO and values outside the four styles are ignored. Any thread.
+// Nintendo's. PROMPTS_AUTO and values outside the four styles are ignored. Any thread. romfs.c overlay_init calls this
+// only when the live folder stays loaded, and from then on the poll feeds the switch: without the live prompts nothing
+// follows the input in use, so nothing is tracked or logged.
 void input_prompts_initial(int style) {
     if (style < PROMPTS_NINTENDO || style > PROMPTS_PC) return;
     plat_mutex_lock(&lock);
     prompts_switch_set(&psw, style);
     __atomic_store_n(&g_prompts_style, psw.style, __ATOMIC_RELAXED);
+    __atomic_store_n(&psw_on, 1, __ATOMIC_RELAXED);
     plat_mutex_unlock(&lock);
 }
 static uint64_t next_scan;
@@ -1183,6 +1187,7 @@ static int16_t trigger_seen[2];
 // Under lock: one report of the open pad to the prompt switch. raw is the pad's inputs as the pad reports them (the
 // touchpad click too, though it may be the left mouse button), sl and sr its sticks.
 static void psw_pad(const uint8_t raw[PAD_COUNT], const int32_t sl[2], const int32_t sr[2]) {
+    if (!__atomic_load_n(&psw_on, __ATOMIC_RELAXED)) return;
     PromptsPad r = {.trigger = {trigger_seen[0], trigger_seen[1]}, .touch_moved = tp_pad_moved};
     for (int p = PAD_SOUTH; p < PAD_COUNT; p++)
         if (raw[p]) r.buttons |= 1u << p;
@@ -1393,8 +1398,11 @@ static void poll_merged(uint64_t *buttons, int32_t *lx, int32_t *ly, int32_t *rx
                 if (!counts || mouse_ignore[k]) down[k] = 0;
             }
             uint64_t psw_now = plat_now_ns();
-            prompts_switch_block(&psw, g_block);
-            psw_note(prompts_switch_keys(&psw, psw_keys, psw_now));
+            const int psw_live = __atomic_load_n(&psw_on, __ATOMIC_RELAXED);
+            if (psw_live) {
+                prompts_switch_block(&psw, g_block);
+                psw_note(prompts_switch_keys(&psw, psw_keys, psw_now));
+            }
             was_captured = cap;
             // On the Purah Pad's map (menu_cursor.c finds it, TOTK_MAP_CLICK) the left mouse button presses A at the
             // map's cursor, which the mouse moves there, instead of its binding (Y by default). A press is one or the
@@ -1457,7 +1465,7 @@ static void poll_merged(uint64_t *buttons, int32_t *lx, int32_t *ly, int32_t *rx
             // only takes the count
             uint32_t counts = psw_travel_valid ? travel - psw_travel_seen : 0;
             psw_travel_seen = travel, psw_travel_valid = 1;
-            psw_note(prompts_switch_mouse(&psw, psw_now < psw_inject_until ? 0 : counts, psw_now));
+            if (psw_live) psw_note(prompts_switch_mouse(&psw, psw_now < psw_inject_until ? 0 : counts, psw_now));
         } else {
             prompts_switch_keys_lost(&psw);
             psw_travel_valid = 0;

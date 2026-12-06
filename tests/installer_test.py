@@ -1536,6 +1536,18 @@ class ShapesTest(unittest.TestCase):
                                  ['romfs-patches-2560x1080', 'romfs-patches-live-2560x1080', 'romfs-patches-3440x1440',
                                   'romfs-patches-live-3440x1440'])
 
+    def test_pc_prompts_pass_prefixed_and_bom_bindings_and_track_changes(self):
+        self.ctx.keys['extract'] = 'e'
+        path = self.dest / 'totk.ini'
+        step = steps.PcPrompts()
+        path.write_text('\ufeffTOTK_BIND_A = "key:f"\n', encoding='utf-8')
+        before = step.key(self.ctx)
+        self.assertEqual(steps.pc_binds(self.dest), ['--binds', path])
+        path.write_text('\ufeffTOTK_BIND_A = "key:g"\n', encoding='utf-8')
+        self.assertNotEqual(step.key(self.ctx), before)
+        self.assertEqual(step.run(self.ctx), {})
+        self.assertEqual(self.calls[-1][-2:], ['--binds', str(path)])
+
 
 class PrepareFoldersTest(unittest.TestCase):
     """steps.Prepare writes the folders of the single pad styles on game versions before 1.4.3, none on 1.4.3, whose

@@ -72,6 +72,8 @@ TESTS = {
     'ab_summary_test':          ('.venv', None, [], ''),
     'settings_doc_check':       ('.venv', None, [], ''),
     'mouse_direct_check':       ('.venv', 'cc', ['--cc', '<cc>'], 'compiles its checks with clang'),
+    'pad_generic_check':        ('.venv', 'cc', ['--cc', '<cc>'], 'compiles the generic gamepad mapping with clang'),
+    'touchpad_delta_check':     ('.venv', 'cc', ['--cc', '<cc>'], 'compiles the touchpad finger motion with clang'),
     'pad_trigger_effect_check': ('.venv', 'cc', ['--cc', '<cc>'], 'compiles the DualSense trigger payload with clang'),
     'pad_trigger_state_check':  ('.venv', 'cc', ['--cc', '<cc>'], 'compiles runtime/input.c into a harness with clang'),
     'cheats_vm_check':          ('.venv', 'cc', ['--cc', '<cc>'], 'compiles runtime/cheats.c into a harness with clang'),
